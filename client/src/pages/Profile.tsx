@@ -1,3 +1,6 @@
+import { countryName } from "../lib/i18n";
+import countries from "../data/countries.json";
+import { useUi } from "../lib/useUi";
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import countrySuggestions from "../data/countrySuggestions.json";
@@ -12,8 +15,18 @@ import {
   type Profile,
 } from "../contexts/AppContext";
 
+const arabicRegions = new Intl.DisplayNames(["ar"], { type: "region" });
+function displayCountry(name: string, isArabic: boolean) {
+  if (!isArabic) return name;
+  const pathway = countries.find(item => item.name === name || item.id === name);
+  if (pathway) return countryName(pathway.id, pathway.name, true);
+  const match = countrySuggestions.find(item => item.name === name);
+  return match ? arabicRegions.of(match.value) ?? name : name;
+}
+
 export default function Profile() {
-  const { profile, setProfile, saveProfile } = useApp();
+  const ui = useUi();
+  const { profile, setProfile, saveProfile, isArabic } = useApp();
   const [saved, setSaved] = useState(false);
   const [countryQuery, setCountryQuery] = useState("");
   const [countryOpen, setCountryOpen] = useState(false);
@@ -25,9 +38,9 @@ export default function Profile() {
     );
     if (!q) return visibleSuggestions.slice(0, 8);
     return visibleSuggestions.filter(c =>
-      `${c.name} ${c.region}`.toLowerCase().includes(q)
+      `${c.name} ${c.region} ${displayCountry(c.name, isArabic)} ${ui(c.region)}`.toLowerCase().includes(q)
     );
-  }, [countryQuery]);
+  }, [countryQuery, isArabic, ui]);
 
   const update = (patch: Partial<Profile>) => {
     setProfile(p => {
@@ -61,53 +74,51 @@ export default function Profile() {
   return (
     <div className="space-y-8">
       <div>
-        <div className="eyebrow">Your starting point</div>
+        <div className="eyebrow">{ui("Your starting point")}</div>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Discover your pathway
+          {ui("Discover your pathway")}
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Tell us where you are today and what you are working toward. These
-          details power your Personal Career Roadmap and stay editable as your
-          plans change.
+          {ui("Tell us where you are today and what you are working toward. These details power your Personal Career Roadmap and stay editable as your plans change.")}
         </p>
       </div>
 
       {/* About you */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-base font-extrabold">About you</h2>
+        <h2 className="text-base font-extrabold">{ui("About you")}</h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Keep it lightweight. This is your compass, not a CV.
+          {ui("Keep it lightweight. This is your compass, not a CV.")}
         </p>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <label className="block">
-            <span className="text-xs font-bold">First name</span>
+            <span className="text-xs font-bold">{ui("First name")}</span>
             <input
               type="text"
               value={profile.firstName}
               onChange={e => update({ firstName: e.target.value })}
-              placeholder="Your first name"
+              placeholder={ui("Your first name")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-profile-first-name"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Last name</span>
+            <span className="text-xs font-bold">{ui("Last name")}</span>
             <input
               type="text"
               value={profile.lastName}
               onChange={e => update({ lastName: e.target.value })}
-              placeholder="Your last name"
+              placeholder={ui("Your last name")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-profile-last-name"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Email</span>
+            <span className="text-xs font-bold">{ui("Email")}</span>
             <input
-              type="email"
+              type="email" dir="ltr"
               value={profile.email}
               onChange={e => update({ email: e.target.value })}
               placeholder="you@example.com"
@@ -117,254 +128,254 @@ export default function Profile() {
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Medical school</span>
+            <span className="text-xs font-bold">{ui("Medical school")}</span>
             <input
               type="text"
               value={profile.medicalSchool}
               onChange={e => update({ medicalSchool: e.target.value })}
-              placeholder="University or medical school"
+              placeholder={ui("University or medical school")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-profile-medical-school"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Current country</span>
+            <span className="text-xs font-bold">{ui("Current country")}</span>
             <input
               type="text"
               value={profile.currentCountry}
               onChange={e => update({ currentCountry: e.target.value })}
-              placeholder="Current country"
+              placeholder={ui("Current country")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-current-country"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Medical school country</span>
+            <span className="text-xs font-bold">{ui("Medical school country")}</span>
             <input
               type="text"
               value={profile.medicalSchoolCountry}
               onChange={e => update({ medicalSchoolCountry: e.target.value })}
-              placeholder="Country where you studied medicine"
+              placeholder={ui("Country where you studied medicine")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-medical-school-country"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Nationality</span>
+            <span className="text-xs font-bold">{ui("Nationality")}</span>
             <input
               type="text"
               value={profile.nationality}
               onChange={e => update({ nationality: e.target.value })}
-              placeholder="Your nationality"
+              placeholder={ui("Your nationality")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-nationality"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Current year of study</span>
+            <span className="text-xs font-bold">{ui("Current year of study")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.currentStudyYear}
                 onChange={e => update({ currentStudyYear: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-current-study-year"
               >
-                <option value="">Select your year</option>
+                <option value="">{ui("Select your year")}</option>
                 <option value="Pre-medical / foundation">
-                  Pre-medical / foundation
+                  {ui("Pre-medical / foundation")}
                 </option>
-                <option value="Year 1">Year 1</option>
-                <option value="Year 2">Year 2</option>
-                <option value="Year 3">Year 3</option>
-                <option value="Year 4">Year 4</option>
-                <option value="Year 5">Year 5</option>
-                <option value="Year 6">Year 6</option>
+                <option value="Year 1">{ui("Year 1")}</option>
+                <option value="Year 2">{ui("Year 2")}</option>
+                <option value="Year 3">{ui("Year 3")}</option>
+                <option value="Year 4">{ui("Year 4")}</option>
+                <option value="Year 5">{ui("Year 5")}</option>
+                <option value="Year 6">{ui("Year 6")}</option>
                 <option value="Internship / foundation year">
-                  Internship / foundation year
+                  {ui("Internship / foundation year")}
                 </option>
-                <option value="Graduated">Graduated</option>
+                <option value="Graduated">{ui("Graduated")}</option>
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Monthly residence cost</span>
+            <span className="text-xs font-bold">{ui("Monthly residence cost")}</span>
             <p className="mt-1 text-[11px] text-muted-foreground">
-              What you currently pay for housing
+              {ui("What you currently pay for housing")}
             </p>
             <input
               type="text"
               inputMode="decimal"
               value={profile.residenceCost}
               onChange={e => update({ residenceCost: e.target.value })}
-              placeholder="e.g. 500 USD"
+              placeholder={ui("e.g. 500 USD")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-residence-cost"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Graduation year</span>
+            <span className="text-xs font-bold">{ui("Graduation year")}</span>
             <input
               type="text"
               inputMode="numeric"
               value={profile.graduationYear}
               onChange={e => update({ graduationYear: e.target.value })}
-              placeholder="e.g. 2026"
+              placeholder={ui("e.g. 2026")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-profile-graduation-year"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Graduation status</span>
+            <span className="text-xs font-bold">{ui("Graduation status")}</span>
             <p className="mt-1 text-[11px] text-muted-foreground">
-              Select your current stage
+              {ui("Select your current stage")}
             </p>
             <div className="relative mt-2">
               <select
                 value={profile.graduationStatus}
                 onChange={e => update({ graduationStatus: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-graduation-status"
               >
-                <option value="">Graduation status</option>
+                <option value="">{ui("Graduation status")}</option>
                 {GRADUATION_STATUSES.map(s => (
                   <option key={s} value={s}>
-                    {s}
+                    {ui(s)}
                   </option>
                 ))}
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Internship status</span>
+            <span className="text-xs font-bold">{ui("Internship status")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.internshipStatus}
                 onChange={e => update({ internshipStatus: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-internship-status"
               >
-                <option value="">Select internship status</option>
-                <option value="Not started">Not started</option>
-                <option value="In progress">In progress</option>
-                <option value="Completed">Completed</option>
-                <option value="Not applicable">Not applicable</option>
+                <option value="">{ui("Select internship status")}</option>
+                <option value="Not started">{ui("Not started")}</option>
+                <option value="In progress">{ui("In progress")}</option>
+                <option value="Completed">{ui("Completed")}</option>
+                <option value="Not applicable">{ui("Not applicable")}</option>
               </select>
-              <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <ChevronDown size={14} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             </div>
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Internship country</span>
+            <span className="text-xs font-bold">{ui("Internship country")}</span>
             <input
               type="text"
               value={profile.internshipCountry}
               onChange={e => update({ internshipCountry: e.target.value })}
-              placeholder="Country where internship was completed"
+              placeholder={ui("Country where internship was completed")}
               className="mt-2 h-10 w-full rounded-lg border border-border bg-background/60 px-3 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="input-internship-country"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-bold">Preferred work style</span>
+            <span className="text-xs font-bold">{ui("Preferred work style")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.workStyle}
                 onChange={e => update({ workStyle: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               >
-                <option value="">Preferred work style</option>
+                <option value="">{ui("Preferred work style")}</option>
                 {WORK_STYLES.map(s => (
                   <option key={s} value={s}>
-                    {s}
+                    {ui(s)}
                   </option>
                 ))}
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
           <label className="block">
-            <span className="text-xs font-bold">Desired medical specialty</span>
+            <span className="text-xs font-bold">{ui("Desired medical specialty")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.targetSpecialty}
                 onChange={e => update({ targetSpecialty: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-target-specialty"
               >
-                <option value="">Select a specialty</option>
+                <option value="">{ui("Select a specialty")}</option>
                 {specialties.map(specialty => (
                   <option key={specialty.id} value={specialty.name}>
-                    {specialty.name}
+                    {ui(specialty.name)}
                   </option>
                 ))}
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
           <label className="block">
-            <span className="text-xs font-bold">Language proficiency</span>
+            <span className="text-xs font-bold">{ui("Language proficiency")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.languageProficiency}
                 onChange={e => update({ languageProficiency: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-language-proficiency"
               >
-                <option value="">Select your level</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced / fluent">Advanced / fluent</option>
+                <option value="">{ui("Select your level")}</option>
+                <option value="Beginner">{ui("Beginner")}</option>
+                <option value="Intermediate">{ui("Intermediate")}</option>
+                <option value="Advanced / fluent">{ui("Advanced / fluent")}</option>
                 <option value="Native or professionally educated">
-                  Native or professionally educated
+                  {ui("Native or professionally educated")}
                 </option>
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
           <label className="block">
-            <span className="text-xs font-bold">Career timeline</span>
+            <span className="text-xs font-bold">{ui("Career timeline")}</span>
             <div className="relative mt-2">
               <select
                 value={profile.careerTimeline}
                 onChange={e => update({ careerTimeline: e.target.value })}
-                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 px-3 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full appearance-none rounded-lg border border-border bg-background/60 ps-3 pe-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                 data-testid="select-career-timeline"
               >
-                <option value="">Choose a planning horizon</option>
-                <option value="Within 12 months">Within 12 months</option>
-                <option value="1–3 years">1–3 years</option>
-                <option value="3–5 years">3–5 years</option>
-                <option value="5+ years">5+ years</option>
+                <option value="">{ui("Choose a planning horizon")}</option>
+                <option value="Within 12 months">{ui("Within 12 months")}</option>
+                <option value="1–3 years">{ui("1–3 years")}</option>
+                <option value="3–5 years">{ui("3–5 years")}</option>
+                <option value="5+ years">{ui("5+ years")}</option>
               </select>
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
             </div>
           </label>
@@ -373,21 +384,19 @@ export default function Profile() {
 
       {/* Roadmap evidence */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-base font-extrabold">Roadmap evidence</h2>
+        <h2 className="text-base font-extrabold">{ui("Roadmap evidence")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          Add what you have already completed. The roadmap uses these signals to
-          calculate a real starting point; it will not assume an exam or
-          qualification you have not recorded.
+          {ui("Add what you have already completed. The roadmap uses these signals to calculate a real starting point; it will not assume an exam or qualification you have not recorded.")}
         </p>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <label className="block">
-            <span className="text-xs font-bold">Completed licensing exams</span>
+            <span className="text-xs font-bold">{ui("Completed licensing exams")}</span>
             <textarea
               value={profile.completedLicensingExams}
               onChange={e =>
                 update({ completedLicensingExams: e.target.value })
               }
-              placeholder="e.g. MCCQE Part I, PLAB 1, USMLE Step 1"
+              placeholder={ui("e.g. MCCQE Part I, PLAB 1, USMLE Step 1")}
               rows={3}
               className="mt-2 w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="textarea-completed-exams"
@@ -395,14 +404,14 @@ export default function Profile() {
           </label>
           <label className="block">
             <span className="text-xs font-bold">
-              Professional qualifications
+              {ui("Professional qualifications")}
             </span>
             <textarea
               value={profile.professionalQualifications}
               onChange={e =>
                 update({ professionalQualifications: e.target.value })
               }
-              placeholder="Registration, certificates, postgraduate qualifications"
+              placeholder={ui("Registration, certificates, postgraduate qualifications")}
               rows={3}
               className="mt-2 w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
               data-testid="textarea-professional-qualifications"
@@ -413,15 +422,15 @@ export default function Profile() {
 
       {/* Where you are looking */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-base font-extrabold">Where you are looking</h2>
+        <h2 className="text-base font-extrabold">{ui("Where you are looking")}</h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Choose as many as you are genuinely considering.
+          {ui("Choose as many as you are genuinely considering.")}
         </p>
 
         <div className="relative mt-4">
           <Search
             size={14}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="text"
@@ -429,14 +438,14 @@ export default function Profile() {
             onChange={e => setCountryQuery(e.target.value)}
             onFocus={() => setCountryOpen(true)}
             onBlur={() => setTimeout(() => setCountryOpen(false), 150)}
-            placeholder="Type to filter, or pick from the available countries."
+            placeholder={ui("Type to filter, or pick from the available countries.")}
             className="h-10 w-full rounded-lg border border-border bg-background/60 pl-9 pr-9 text-sm outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
           />
           {countryQuery && (
             <button
               onClick={() => setCountryQuery("")}
-              className="icon-button absolute right-0 top-1/2 h-8 w-8 -translate-y-1/2"
-              aria-label="Clear search"
+              className="icon-button absolute end-0 top-1/2 h-8 w-8 -translate-y-1/2"
+              aria-label={ui("Clear search")}
             >
               <X size={13} />
             </button>
@@ -454,12 +463,12 @@ export default function Profile() {
                       e.preventDefault();
                       toggleArrayItem("targetCountries", c.name);
                     }}
-                    className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm hover:bg-accent ${selected ? "bg-secondary/60" : ""}`}
+                    className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-start text-sm hover:bg-accent ${selected ? "bg-secondary/60" : ""}`}
                   >
                     <span>
-                      {c.name}{" "}
+                      {displayCountry(c.name, isArabic)}{" "}
                       <span className="text-[10px] text-muted-foreground">
-                        {c.region}
+                        {ui(c.region)}
                       </span>
                     </span>
                     {selected && <Check size={13} className="text-primary" />}
@@ -476,10 +485,10 @@ export default function Profile() {
               key={name}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-bold"
             >
-              {name}
+              {displayCountry(name, isArabic)}
               <button
                 onClick={() => toggleArrayItem("targetCountries", name)}
-                aria-label={`Remove ${name}`}
+                aria-label={isArabic ? `إزالة ${displayCountry(name, true)}` : `Remove ${name}`}
               >
                 <X size={11} />
               </button>
@@ -490,9 +499,9 @@ export default function Profile() {
 
       {/* What pulls you in */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-base font-extrabold">What pulls you in</h2>
+        <h2 className="text-base font-extrabold">{ui("What pulls you in")}</h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Interests are signals, not commitments.
+          {ui("Interests are signals, not commitments.")}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {INTERESTS.map(interest => {
@@ -504,7 +513,7 @@ export default function Profile() {
                 className={`choice text-xs font-bold ${selected ? "selected" : ""}`}
                 data-testid={`button-interest-${interest.toLowerCase().replace(" ", "-")}`}
               >
-                {interest}
+                {ui(interest)}
               </button>
             );
           })}
@@ -514,10 +523,10 @@ export default function Profile() {
       {/* What should shape the decision */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
         <h2 className="text-base font-extrabold">
-          What should shape the decision?
+          {ui("What should shape the decision?")}
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Pick the priorities you want to keep visible.
+          {ui("Pick the priorities you want to keep visible.")}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {PRIORITIES.map(priority => {
@@ -529,7 +538,7 @@ export default function Profile() {
                 className={`choice text-xs font-bold ${selected ? "selected" : ""}`}
                 data-testid={`button-priority-${priority.toLowerCase().replace(" ", "-")}`}
               >
-                {priority}
+                {ui(priority)}
               </button>
             );
           })}
@@ -540,15 +549,15 @@ export default function Profile() {
       <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card/95 px-5 py-4 shadow-lg backdrop-blur">
         <p className="text-xs text-muted-foreground">
           {saved
-            ? "Your profile is up to date."
-            : "You can revisit this whenever your thinking changes."}
+            ? ui("Your profile is up to date.")
+            : ui("You can revisit this whenever your thinking changes.")}
         </p>
         <button
           onClick={handleSave}
           className="btn-primary rounded-lg px-5 py-2.5 text-xs"
           data-testid="button-save-profile"
         >
-          Save profile
+          {ui("Save profile")}
         </button>
       </div>
     </div>

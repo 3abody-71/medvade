@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -66,6 +67,7 @@ export default function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const ui = useUi();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(
@@ -99,7 +101,7 @@ export default function SiteLayout({
       : location.pathname.startsWith(path);
 
   const changeLanguage = (nextLanguage: "en" | "ar") => {
-    localStorage.setItem("medvade-language", nextLanguage);
+    setMobileOpen(false);
     setLanguage(nextLanguage);
   };
 
@@ -202,7 +204,7 @@ export default function SiteLayout({
               className="icon-button lg:hidden"
               data-testid="button-mobile-menu"
               onClick={() => setMobileOpen(v => !v)}
-              aria-label="Menu"
+              aria-label={ui("Menu")}
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -241,7 +243,7 @@ export default function SiteLayout({
               {user && (
                 <button
                   onClick={() => void signOut()}
-                  className="topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-left"
+                  className="topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-start"
                 >
                   {text("Sign out", "تسجيل الخروج")}
                 </button>
@@ -249,7 +251,7 @@ export default function SiteLayout({
               <button
                 type="button"
                 onClick={() => setDarkMode(value => !value)}
-                className="topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-left"
+                className="topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-start"
                 aria-pressed={darkMode}
               >
                 {darkMode ? <Sun size={16} /> : <Moon size={16} />}
@@ -260,7 +262,7 @@ export default function SiteLayout({
               <button
                 type="button"
                 onClick={() => changeLanguage(language === "en" ? "ar" : "en")}
-                className="notranslate topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-left"
+                className="notranslate topbar-link flex items-center gap-3 rounded-lg px-3 py-3 text-start"
                 aria-label={text("Switch to Arabic", "التبديل إلى الإنجليزية")}
               >
                 <Languages size={16} />

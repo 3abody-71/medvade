@@ -1,3 +1,5 @@
+import { useApp } from "../contexts/AppContext";
+import { useUi } from "../lib/useUi";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -96,6 +98,8 @@ function SourceLink({ label, url }: { label: string; url: string }) {
 }
 
 export default function GermanyPathway() {
+  const ui = useUi();
+  const { language, isArabic } = useApp();
   return (
     <div className="space-y-10">
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
@@ -109,10 +113,10 @@ export default function GermanyPathway() {
               <p className="mt-3 max-w-xl text-sm leading-6 text-white/85">A structured overview of requirements, language, recognition, exams, costs, specialty opportunities, salaries, work life, visas, and hospitals for international medical graduates.</p>
             </div>
           </div>
-          <div className="flex flex-col justify-center p-6 sm:p-8">
-            <div className="eyebrow">Guide / contents</div>
-            <h2 className="mt-2 text-xl font-extrabold">What is on this page?</h2>
-            <nav className="mt-4 grid gap-2 text-sm" aria-label="Germany guide contents">
+          <div lang={language} dir={isArabic ? "rtl" : "ltr"} className="flex flex-col justify-center p-6 sm:p-8">
+            <div className="eyebrow">{ui("Guide / contents")}</div>
+            <h2 className="mt-2 text-xl font-extrabold">{ui("What is on this page?")}</h2>
+            <nav className="mt-4 grid gap-2 text-sm" aria-label={ui("Germany guide contents")}>
               {[
                 ["why-germany", "Why choose Germany?"],
                 ["requirements-germany", "Requirements"],
@@ -123,7 +127,7 @@ export default function GermanyPathway() {
                 ["hospitals-germany", "One important hospital in each state"],
               ].map(([href, label]) => (
                 <a key={href} href={`#${href}`} className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2.5 font-bold hover:border-primary/40 hover:bg-secondary/50">
-                  <span>{label}</span><ArrowRight size={14} className="text-primary" />
+                  <span>{ui(label)}</span><ArrowRight size={14} className="text-primary" />
                 </a>
               ))}
             </nav>
@@ -178,7 +182,7 @@ export default function GermanyPathway() {
 
       <section id="tradeoffs-germany" aria-labelledby="tradeoffs-germany-heading"><SectionHeading eyebrow="06 / Advantages and disadvantages" title="The opportunity is strong, but the pathway is demanding" body="Germany can be a strong fit for a disciplined, language-focused applicant. It can be frustrating if you need an immediate move, dislike administrative processes, or are choosing a country only for salary." /><div id="tradeoffs-germany-heading" className="mt-5 grid gap-5 lg:grid-cols-2"><div className="rounded-2xl border border-success-border bg-success-surface p-6"><div className="flex items-center gap-2 text-success-foreground"><CheckCircle2 size={18} /><h3 className="text-base font-extrabold">Advantages</h3></div><ul className="mt-5 space-y-3">{germanyPathway.advantages.map((item) => <li key={item} className="flex items-start gap-2.5 text-sm leading-6"><CheckCircle2 size={15} className="mt-1 shrink-0 text-success-foreground" />{item}</li>)}</ul></div><div className="rounded-2xl border border-warning-border bg-warning-surface p-6"><div className="flex items-center gap-2 text-warning-foreground"><Scale size={18} /><h3 className="text-base font-extrabold">Disadvantages</h3></div><ul className="mt-5 space-y-3">{germanyPathway.disadvantages.map((item) => <li key={item} className="flex items-start gap-2.5 text-sm leading-6"><Scale size={15} className="mt-1 shrink-0 text-warning-foreground" />{item}</li>)}</ul></div></div></section>
 
-      <section id="hospitals-germany" aria-labelledby="hospitals-germany-heading"><SectionHeading eyebrow="07 / Important hospitals" title="Nine major German hospitals and university medical centers" body="This is a curated orientation list of nine institutions with building photos, not an official ranking and not a promise of residency placement. Always check the department's current vacancies, specialty-training authorisation, German-language expectations, and licence requirements." /><div id="hospitals-germany-heading" className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{germanyPathway.hospitals.map((hospital) => <article key={hospital.state} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"><div className="relative h-40 overflow-hidden bg-secondary"><SafeImage src={hospital.image} alt={`${hospital.name} hospital or medical-center campus`} className="h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10"><span className="rounded-full bg-card/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-info-foreground">{hospital.state}</span></div></div><div className="p-5"><h3 className="text-base font-extrabold">{hospital.name}</h3><p className="mt-1 text-xs font-bold text-muted-foreground">{hospital.city}</p><p className="mt-3 text-sm leading-6 text-muted-foreground">{hospital.body}</p><a href={hospital.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline">Official site <ArrowUpRight size={13} /></a></div></article>)}</div></section>
+      <section id="hospitals-germany" aria-labelledby="hospitals-germany-heading"><SectionHeading eyebrow="07 / Important hospitals" title="Nine major German hospitals and university medical centers" body="This is a curated orientation list of nine institutions with building photos, not an official ranking and not a promise of residency placement. Always check the department's current vacancies, specialty-training authorisation, German-language expectations, and licence requirements." /><div id="hospitals-germany-heading" className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{germanyPathway.hospitals.map((hospital) => <article key={hospital.state} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"><div className="relative h-40 overflow-hidden bg-secondary"><SafeImage src={hospital.image} alt={`${hospital.name} hospital or medical-center campus`} className="h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10"><span className="rounded-full bg-card/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-info-foreground">{hospital.state}</span></div></div><div className="p-5"><h3 className="text-base font-extrabold">{hospital.name}</h3><p className="mt-1 text-xs font-bold text-muted-foreground">{hospital.city}</p><p className="mt-3 text-sm leading-6 text-muted-foreground">{hospital.body}</p><a href={hospital.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"><span lang={language}>{ui("Official site")}</span> <ArrowUpRight size={13} /></a></div></article>)}</div></section>
 
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8" aria-labelledby="germany-sources-heading"><div className="flex items-start gap-3"><IconBox name="shield" /><div><div className="eyebrow">Verify before you act</div><h2 id="germany-sources-heading" className="mt-1 text-xl font-extrabold">Official starting points</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Rules, thresholds, fees, and salary tables change. Start with official sources, then confirm the checklist for your federal state and your personal qualification.</p></div></div><div className="mt-5 grid gap-3 sm:grid-cols-2">{germanyPathway.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4 text-sm font-bold transition-colors hover:border-primary/40 hover:bg-secondary/50"><span>{source.label}</span><ArrowUpRight size={15} className="shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>)}</div><p className="mt-5 rounded-lg bg-secondary/60 p-3 text-xs leading-5 text-muted-foreground">For education only. This guide is not legal, immigration, financial, or medical advice. Requirements, timelines, salary agreements, exam fees, and work permissions vary by case and by federal state. The hospital list is a curated orientation list, not a ranking.</p></section>
     </div>

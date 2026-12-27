@@ -1,14 +1,17 @@
+import TranslationNotice from "../components/TranslationNotice";
+import { useUi } from "../lib/useUi";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export default function PrivacyPolicy() {
+  const ui = useUi();
   return (
     <article className="mx-auto max-w-4xl">
       <Link
         to="/"
         className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
       >
-        <ArrowLeft size={16} /> Back to medvade
+        <ArrowLeft size={16} /> {ui("Back to medvade")}
       </Link>
 
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-10">
@@ -17,22 +20,23 @@ export default function PrivacyPolicy() {
             <ShieldCheck size={23} />
           </span>
           <div>
-            <p className="guide">Legal</p>
+            <p className="guide">{ui("Legal")}</p>
             <h1 className="mt-1 text-3xl font-extrabold tracking-tight">
-              Privacy policy
+              {ui("Privacy policy")}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Last updated: October 3, 2026
+              {ui("Last updated: October 3, 2026")}
             </p>
           </div>
         </div>
 
+        <TranslationNotice>النص القانوني متاح بالإنجليزية فقط. لا تتوفر له ترجمة عربية مراجعة.</TranslationNotice>
         <div className="mt-8 space-y-7 text-sm leading-7 text-muted-foreground">
           <section>
             <h2 className="text-lg font-extrabold text-foreground">
-              What this site does
+              {ui("What this site does")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               medvade helps medical graduates compare licensing and training
               pathways. The information on this site is educational orientation
               and is not legal, immigration, financial, employment, or medical
@@ -42,9 +46,9 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-lg font-extrabold text-foreground">
-              Information you provide
+              {ui("Information you provide")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               If you create an account or complete your profile, you may provide
               information such as your name, email address, medical school,
               current country, study year, graduation details, and pathway
@@ -54,9 +58,9 @@ export default function PrivacyPolicy() {
 
           <section id="terms">
             <h2 className="text-lg font-extrabold text-foreground">
-              Terms of use
+              {ui("Terms of use")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               By creating an account, you agree to use medvade lawfully and
               provide information that is accurate enough to support your
               pathway planning. medvade provides educational orientation and
@@ -69,9 +73,9 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-lg font-extrabold text-foreground">
-              How information is used
+              {ui("How information is used")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               Profile information is used to save and personalize your
               pathway-planning experience. We do not sell your personal
               information. Account authentication and related account data may
@@ -82,9 +86,9 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-lg font-extrabold text-foreground">
-              Your choices
+              {ui("Your choices")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               You can contact us to ask about your information or request help
               with your account. You can also choose not to create an account
               and use the public pathway guides without submitting profile
@@ -94,9 +98,9 @@ export default function PrivacyPolicy() {
 
           <section id="disclaimer">
             <h2 className="text-lg font-extrabold text-foreground">
-              Important disclaimer
+              {ui("Important disclaimer")}
             </h2>
-            <p className="mt-2">
+            <p lang="en" dir="ltr" className="mt-2">
               Licensing rules, exam requirements, fees, salaries, immigration
               rules, and application processes change. Always verify the current
               requirements with the relevant official licensing body or
@@ -105,8 +109,8 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-lg font-extrabold text-foreground">Contact</h2>
-            <p className="mt-2">
+            <h2 className="text-lg font-extrabold text-foreground">{ui("Contact")}</h2>
+            <p lang="en" dir="ltr" className="mt-2">
               Questions about this policy can be raised in the community or
               through the questions page.
             </p>

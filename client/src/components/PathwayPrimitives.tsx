@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
 
 export function PathwayContents({
@@ -7,6 +8,7 @@ export function PathwayContents({
   ariaLabel: string;
   items: readonly { href: string; label: string }[];
 }) {
+  const ui = useUi();
   return (
     <nav className="mt-4 grid gap-2 text-sm" aria-label={ariaLabel}>
       {items.map(({ href, label }) => (
@@ -15,7 +17,7 @@ export function PathwayContents({
           href={`#${href}`}
           className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2.5 font-bold hover:border-primary/40 hover:bg-secondary/50"
         >
-          <span>{label}</span>
+          <span>{ui(label)}</span>
           <ArrowRight size={14} className="text-primary" />
         </a>
       ))}

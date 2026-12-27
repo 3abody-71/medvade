@@ -1,3 +1,5 @@
+import TranslationNotice from "../components/TranslationNotice";
+import { useUi } from "../lib/useUi";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -44,6 +46,7 @@ function Question({
   question: string;
   children: React.ReactNode;
 }) {
+  const ui = useUi();
   return (
     <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7">
       <div className="flex items-start gap-4">
@@ -52,14 +55,14 @@ function Question({
         </div>
         <div className="min-w-0">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary">
-            Question {number}
+            {ui("Question")} {number}
           </p>
           <h2 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
             {question}
           </h2>
         </div>
       </div>
-      <div className="mt-5 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+      <div lang="en" dir="ltr" className="mt-5 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
         {children}
       </div>
     </section>
@@ -80,6 +83,7 @@ function SourceLink({ label, url }: { label: string; url: string }) {
 }
 
 export default function UkPrioritisationArticle() {
+  const ui = useUi();
   const { isArabic } = useApp();
   const t = (english: string, arabic: string) =>
     uiText(isArabic, english, arabic);
@@ -99,7 +103,7 @@ export default function UkPrioritisationArticle() {
           <div className="relative min-h-[330px] overflow-hidden bg-[#1b2a3c]">
             <img
               src={assetPath("/assets/uk/uk-prioritisation-hero.jpeg")}
-              alt="Doctor working in an operating theatre"
+              alt={ui("Doctor working in an operating theatre")}
               className="absolute inset-0 h-full w-full object-contain object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-[#111d2d]/95 via-[#203c58]/40 to-[#9c303e]/30" />
@@ -143,6 +147,7 @@ export default function UkPrioritisationArticle() {
           </div>
         </div>
       </header>
+      <TranslationNotice />
 
       <div className="rounded-2xl border border-warning-border bg-warning-surface p-5 sm:p-6">
         <div className="flex items-start gap-3">
@@ -317,7 +322,7 @@ export default function UkPrioritisationArticle() {
               key={title}
               className="rounded-xl border border-border bg-background p-4"
             >
-              <h3 className="font-extrabold">{title}</h3>
+              <h3 lang={isArabic ? "ar" : "en"} dir="auto" className="font-extrabold">{ui(title)}</h3>
               <p className="mt-1 text-sm">{body}</p>
             </article>
           ))}
@@ -360,7 +365,7 @@ export default function UkPrioritisationArticle() {
               size={20}
             />
             <div>
-              <h3 className="font-extrabold">{t("Bottom line", "الخلاصة")}</h3>
+              <h3 lang={isArabic ? "ar" : "en"} dir="auto" className="font-extrabold">{t("Bottom line", "الخلاصة")}</h3>
               <p className="mt-1">
                 The Act makes the route more competitive for many IMGs, but it
                 does not close the UK pathway. Treat GMC registration and NHS
@@ -382,7 +387,7 @@ export default function UkPrioritisationArticle() {
         </p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4">
           {officialLinks.map(([label, url]) => (
-            <SourceLink key={label} label={label} url={url} />
+            <SourceLink key={label} label={ui(label)} url={url} />
           ))}
         </div>
       </footer>

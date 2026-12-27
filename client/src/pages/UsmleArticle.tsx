@@ -1,3 +1,5 @@
+import TranslationNotice from "../components/TranslationNotice";
+import { useUi } from "../lib/useUi";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -92,8 +94,8 @@ function StatCard({
           {label}
         </p>
       </div>
-      <p className="mt-4 text-2xl font-black tracking-tight">{value}</p>
-      <p className="mt-1 text-sm leading-5 text-muted-foreground">{detail}</p>
+      <p lang="en" dir="ltr" className="mt-4 text-2xl font-black tracking-tight">{value}</p>
+      <p lang="en" dir="ltr" className="mt-1 text-sm leading-5 text-muted-foreground">{detail}</p>
     </div>
   );
 }
@@ -110,6 +112,7 @@ function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
 }
 
 export default function UsmleArticle() {
+  const ui = useUi();
   const { isArabic } = useApp();
   const t = (english: string, arabic: string) =>
     uiText(isArabic, english, arabic);
@@ -151,11 +154,12 @@ export default function UsmleArticle() {
           <span className="rounded-full bg-card px-3 py-1.5">ECFMG</span>
         </div>
       </header>
+      <TranslationNotice />
 
       <section>
         <SectionTitle
-          eyebrow="01 / At a glance"
-          title="The numbers that matter"
+          eyebrow={ui("01 / At a glance")}
+          title={ui("The numbers that matter")}
         />
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
@@ -172,13 +176,13 @@ export default function UsmleArticle() {
           />
           <StatCard
             icon={Clock3}
-            label="Breaks"
+            label={ui("Breaks")}
             value="55 min"
             detail="Minimum break time in the current format."
           />
           <StatCard
             icon={CheckCircle2}
-            label="Step 2 pass"
+            label={ui("Step 2 pass")}
             value="218"
             detail="Current published minimum passing score."
           />
@@ -187,8 +191,8 @@ export default function UsmleArticle() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <article className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <SectionTitle eyebrow="Step 1" title="Pass/fail basic-science exam" />
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          <SectionTitle eyebrow="Step 1" title={ui("Pass/fail basic-science exam")} />
+          <p lang="en" dir="ltr" className="mt-3 text-sm leading-6 text-muted-foreground">
             Step 1 is a multiple-choice exam testing the basic sciences behind
             disease and treatment.
           </p>
@@ -204,7 +208,7 @@ export default function UsmleArticle() {
                   size={15}
                   className="mt-0.5 shrink-0 text-primary"
                 />
-                {item}
+                <span lang="en" dir="ltr">{item}</span>
               </div>
             ))}
           </div>
@@ -212,9 +216,9 @@ export default function UsmleArticle() {
         <article className="rounded-2xl border border-border bg-card p-6 shadow-sm">
           <SectionTitle
             eyebrow="Step 2 CK"
-            title="Scored clinical-knowledge exam"
+            title={ui("Scored clinical-knowledge exam")}
           />
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          <p lang="en" dir="ltr" className="mt-3 text-sm leading-6 text-muted-foreground">
             Step 2 CK tests clinical decisions and patient care under
             supervision.
           </p>
@@ -230,7 +234,7 @@ export default function UsmleArticle() {
                   size={15}
                   className="mt-0.5 shrink-0 text-primary"
                 />
-                {item}
+                <span lang="en" dir="ltr">{item}</span>
               </div>
             ))}
           </div>
@@ -239,10 +243,10 @@ export default function UsmleArticle() {
 
       <section>
         <SectionTitle
-          eyebrow="02 / Step 1 subjects"
-          title="Subjects and official weight ranges"
+          eyebrow={ui("02 / Step 1 subjects")}
+          title={ui("Subjects and official weight ranges")}
         />
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        <p lang="en" dir="ltr" className="mt-2 text-sm leading-6 text-muted-foreground">
           The ranges overlap because the exam is integrated. They are official
           planning ranges, not a promise of the exact percentage on your form.
         </p>
@@ -252,9 +256,9 @@ export default function UsmleArticle() {
               key={subject}
               className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm"
             >
-              <span className="font-bold">{subject}</span>
+              <span className="font-bold"><bdi lang="en">{subject}</bdi></span>
               <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-extrabold text-primary">
-                {range}
+                <bdi dir="ltr">{range}</bdi>
               </span>
             </div>
           ))}
@@ -263,10 +267,10 @@ export default function UsmleArticle() {
 
       <section>
         <SectionTitle
-          eyebrow="03 / Resources"
-          title="Use the resources in this order"
+          eyebrow={ui("03 / Resources")}
+          title={ui("Use the resources in this order")}
         />
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        <p lang="en" dir="ltr" className="mt-2 text-sm leading-6 text-muted-foreground">
           Start with videos for understanding, use books for consolidation, then
           use questions and review tools for application.
         </p>
@@ -285,12 +289,12 @@ export default function UsmleArticle() {
               </div>
               <div className="p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary">
-                  {resource.group}
+                  {ui(resource.group)}
                 </p>
                 <h3 className="mt-1 text-sm font-extrabold">
                   {resource.title}
                 </h3>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                <p lang="en" dir="ltr" className="mt-1 text-xs leading-5 text-muted-foreground">
                   {resource.text}
                 </p>
               </div>
@@ -299,15 +303,15 @@ export default function UsmleArticle() {
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-border bg-card p-5">
-            <p className="font-extrabold">Step 1 preparation time</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            <p className="font-extrabold">{ui("Step 1 preparation time")}</p>
+            <p lang="en" dir="ltr" className="mt-2 text-sm leading-6 text-muted-foreground">
               Usually about <strong>3–7 months</strong>. Use the longer end if
               your basic-science foundation is weak or you study part-time.
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-5">
-            <p className="font-extrabold">Step 2 CK preparation time</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            <p className="font-extrabold">{ui("Step 2 CK preparation time")}</p>
+            <p lang="en" dir="ltr" className="mt-2 text-sm leading-6 text-muted-foreground">
               Usually about <strong>2–6 months</strong>. Your baseline
               assessment and clinical experience should decide the final date.
             </p>
@@ -317,31 +321,31 @@ export default function UsmleArticle() {
 
       <section>
         <SectionTitle
-          eyebrow="04 / Availability and logistics"
-          title="Where and when can you take the exam?"
+          eyebrow={ui("04 / Availability and logistics")}
+          title={ui("Where and when can you take the exam?")}
         />
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <StatCard
             icon={CalendarDays}
-            label="When"
+            label={ui("When")}
             value="Year-round"
             detail="Appointments are offered throughout the year, subject to availability."
           />
           <StatCard
             icon={MapPin}
-            label="Where"
+            label={ui("Where")}
             value="Prometric"
             detail="Prometric test centers in the United States and internationally."
           />
           <StatCard
             icon={Clock3}
-            label="Eligibility"
+            label={ui("Eligibility")}
             value="3 months"
             detail="You must test within the eligibility period assigned to you."
           />
         </div>
         <div className="mt-4 rounded-2xl border border-border bg-card p-5">
-          <p className="font-extrabold">Logistics checklist</p>
+          <p className="font-extrabold">{ui("Logistics checklist")}</p>
           <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             {[
               "Confirm eligibility",
@@ -356,7 +360,7 @@ export default function UsmleArticle() {
                   size={15}
                   className="mt-0.5 shrink-0 text-primary"
                 />
-                {item}
+                <span lang="en" dir="ltr">{item}</span>
               </div>
             ))}
           </div>
@@ -364,7 +368,7 @@ export default function UsmleArticle() {
       </section>
 
       <section>
-        <SectionTitle eyebrow="05 / Prices" title="Main costs" />
+        <SectionTitle eyebrow={ui("05 / Prices")} title={ui("Main costs")} />
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <StatCard
             icon={DollarSign}
@@ -380,12 +384,12 @@ export default function UsmleArticle() {
           />
           <StatCard
             icon={DollarSign}
-            label="International region"
+            label={ui("International region")}
             value="$210 / $235"
             detail="Step 1 / Step 2 CK outside the US and Canada."
           />
         </div>
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+        <p lang="en" dir="ltr" className="mt-3 text-xs leading-5 text-muted-foreground">
           Fees can change. Confirm the final amount in the official payment
           portal before paying.
         </p>
@@ -393,16 +397,16 @@ export default function UsmleArticle() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <article className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <SectionTitle eyebrow="06 / Results" title="After the exam" />
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          <SectionTitle eyebrow={ui("06 / Results")} title={ui("After the exam")} />
+          <p lang="en" dir="ltr" className="mt-3 text-sm leading-6 text-muted-foreground">
             Step 1 is reported pass/fail. Step 2 CK includes a three-digit
             score. Results often arrive within several weeks; allow up to eight
             weeks when planning around a deadline.
           </p>
         </article>
         <article className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <SectionTitle eyebrow="07 / Retakes" title="If you fail" />
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          <SectionTitle eyebrow={ui("07 / Retakes")} title={ui("If you fail")} />
+          <p lang="en" dir="ltr" className="mt-3 text-sm leading-6 text-muted-foreground">
             Review the cause before rebooking. The same Step may not be taken
             more than three times in 12 months. A fourth attempt must be at
             least 12 months after the first and six months after the most recent
@@ -415,8 +419,8 @@ export default function UsmleArticle() {
       </section>
 
       <section className="rounded-2xl border border-border bg-secondary/35 p-6">
-        <SectionTitle eyebrow="2027 Pathway note" title="For ECFMG planning" />
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+        <SectionTitle eyebrow={ui("2027 Pathway note")} title={ui("For ECFMG planning")} />
+        <p lang="en" dir="ltr" className="mt-3 text-sm leading-6 text-muted-foreground">
           For the 2027 Pathways, IMGs currently need Step 1 and Step 2 CK plus
           the applicable Pathway and OET Medicine requirements. Check the
           January 31, 2027 Pathways deadline and the December 2026 OET timing.
@@ -433,7 +437,7 @@ export default function UsmleArticle() {
             rel="noreferrer"
             className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
           >
-            {label} <ArrowUpRight size={13} />
+            {ui(label)} <ArrowUpRight size={13} />
           </a>
         ))}
       </footer>

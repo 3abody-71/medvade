@@ -1,3 +1,6 @@
+import TranslationNotice from "../components/TranslationNotice";
+import { ARABIC_PATHWAYS } from "../data/arabicPathways";
+import { useUi } from "../lib/useUi";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,84 +20,6 @@ import AustraliaPathway from "../components/AustraliaPathway";
 import { assetPath } from "../lib/assetPath";
 import { isCountryVisible } from "../config/featureVisibility";
 import { countryName, uiText } from "../lib/i18n";
-
-const ARABIC_PATHWAYS: Record<
-  string,
-  { title: string; intro: string; steps: string[]; note: string }
-> = {
-  usa: {
-    title: "المسار الطبي في الولايات المتحدة",
-    intro:
-      "مسار منظم لكنه تنافسي للخريجين الدوليين، يبدأ بالتحقق والشهادة ثم اختبارات USMLE والخبرة السريرية والتقديم للإقامة.",
-    steps: [
-      "إنشاء حساب ECFMG والتحقق من كلية الطب والمصادر الأساسية.",
-      "اجتياز USMLE Step 1 وStep 2 CK واستكمال متطلبات الشهادة.",
-      "بناء خبرة سريرية في الولايات المتحدة والحصول على خطابات توصية.",
-      "التقديم عبر ERAS والمشاركة في المقابلات وNRMP Match.",
-    ],
-    note: "التأشيرة ومتطلبات الولاية وبرنامج الإقامة قد تضيف شروطاً منفصلة.",
-  },
-  uk: {
-    title: "المسار الطبي في المملكة المتحدة",
-    intro:
-      "مسار وطني منظم للخريجين الدوليين يبدأ بالتسجيل لدى GMC ثم PLAB أو المسار المقبول، وبعدها العمل السريري والتقديم للتدريب التخصصي.",
-    steps: [
-      "التحقق من أهلية التسجيل لدى GMC وتجهيز إثبات اللغة.",
-      "اجتياز PLAB 1 وPLAB 2 عند الحاجة أو التحقق من المسار البديل المقبول.",
-      "الحصول على تسجيل GMC مع ترخيص مزاولة والعمل في NHS أو وظيفة مناسبة.",
-      "بناء الخبرة والملف المهني ثم التقديم عبر Oriel للتدريب التخصصي.",
-    ],
-    note: "أولوية التدريب الطبي قد تغيّر ترتيب النظر في الطلبات، لكنها لا تلغي متطلبات التسجيل أو الاختيار التنافسي.",
-  },
-  australia: {
-    title: "المسار الطبي في أستراليا",
-    intro:
-      "تجمع أستراليا بين معايير التسجيل الوطنية والتوظيف على مستوى المستشفى والولاية، ويعتمد المسار على المؤهل والخبرة والتخصص المقصود.",
-    steps: [
-      "اختيار مسار AMC المناسب والتحقق من المؤهل والمصدر الأساسي.",
-      "استيفاء معيار اللغة وإكمال الاختبارات أو التقييم المعتمد.",
-      "الحصول على وظيفة تحت الإشراف واستكمال متطلبات التسجيل لدى Ahpra.",
-      "التقدم من التسجيل العام إلى التدريب التخصصي حسب الولاية والكلية.",
-    ],
-    note: "التسجيل والتأشيرة والتوظيف متطلبات منفصلة؛ لا يحل أحدها محل الآخر.",
-  },
-  canada: {
-    title: "المسار الطبي في كندا",
-    intro:
-      "مسار عالي المتطلبات يختلف حسب المقاطعة والبرنامج والجهة التنظيمية، مع أهمية اللغة والاختبارات والخبرة والقيود الخاصة بالخريجين الدوليين.",
-    steps: [
-      "تحديد المقاطعة والمسار المناسب: CaRMS أو PRA أو تقييم خاص.",
-      "إكمال التحقق من المؤهل والاختبارات ومتطلبات اللغة للمقاطعة.",
-      "مراجعة شروط الجنسية والإقامة والالتزام بالعمل أو الخدمة عند وجودها.",
-      "التقديم إلى برنامج الإقامة أو التقييم السريري ثم التسجيل الإقليمي.",
-    ],
-    note: "لا يوجد مسار كندي واحد؛ يجب مراجعة شروط المقاطعة والبرنامج المحدد قبل دفع الرسوم.",
-  },
-  germany: {
-    title: "المسار الطبي في ألمانيا",
-    intro:
-      "تحتاج ممارسة الطب السريري إلى الاعتراف بالمؤهل واللغة الألمانية، ثم الترخيص المهني والعمل والتقدم نحو التخصص.",
-    steps: [
-      "تجهيز الشهادة والسجل الأكاديمي والترجمة والتحقق من المؤهلات.",
-      "الوصول إلى مستوى اللغة الألمانية B2 ثم لغة طبية بمستوى C1 Medizin.",
-      "اجتياز Fachsprachprüfung وامتحان المعرفة عند طلب الجهة المختصة.",
-      "الحصول على Approbation أو الترخيص المناسب ثم بدء العمل والتخصص.",
-    ],
-    note: "تختلف الإجراءات حسب الولاية الألمانية، لذلك يجب اتباع تعليمات الجهة المحلية المختصة.",
-  },
-  ireland: {
-    title: "المسار الطبي في أيرلندا",
-    intro:
-      "مسار ناطق بالإنجليزية يبدأ بتسجيل Medical Council ثم العمل في المستشفى والتنافس على التدريب التخصصي.",
-    steps: [
-      "تجهيز المؤهل وفترة الامتياز وإثبات اللغة والوثائق المطلوبة.",
-      "التقديم إلى Medical Council وتحديد ما إذا كانت PRES أو إعفاءاتها تنطبق.",
-      "الحصول على وظيفة مستشفى مناسبة وبناء الخبرة والملف المهني.",
-      "التقديم إلى CST أو BST أو HST أو المسار التخصصي المناسب.",
-    ],
-    note: "تحتاج وظائف الأطباء من خارج المنطقة الاقتصادية الأوروبية إلى تصريح عمل ووضع هجرة مناسب.",
-  },
-};
 
 const ARABIC_PATHWAY_DETAILS: Record<
   string,
@@ -283,6 +208,7 @@ function ArabicPathwaySummary({ countryId }: { countryId: string }) {
 }
 
 export default function CountryDetail() {
+  const ui = useUi();
   const { id } = useParams<{ id: string }>();
   const { savedCountryIds, toggleCountry, isArabic } = useApp();
 
@@ -293,17 +219,16 @@ export default function CountryDetail() {
   if (!country) {
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-        <p className="text-lg font-extrabold">Pathway not found</p>
+        <p className="text-lg font-extrabold">{ui("Pathway not found")}</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          This country may have moved. Return to the pathway library to
-          continue.
+          {ui("This country may have moved. Return to the pathway library to continue.")}
         </p>
         <Link
           to="/"
           className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-xs font-bold hover:bg-secondary"
           data-testid="link-back-countries"
         >
-          <ArrowLeft size={13} /> Back to country pathways
+          <ArrowLeft size={13} /> {ui("Back to country pathways")}
         </Link>
       </div>
     );
@@ -352,17 +277,14 @@ export default function CountryDetail() {
             </button>
           </div>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-            {isArabic
-              ? uiText(
-                  isArabic,
-                  country.summary,
-                  "مسار طبي منظم يساعد الخريجين الدوليين على فهم التسجيل والتدريب والخطوات العملية في هذه الدولة."
-                )
-              : country.summary}
+            {isArabic ? ARABIC_PATHWAYS[country.id]?.title ?? displayName : country.summary}
           </p>
         </div>
       </div>
 
+      {isArabic && <ArabicPathwaySummary countryId={country.id} />}
+      <TranslationNotice>هذا ملخص عربي للمسار. الدليل التفصيلي أدناه متاح بالإنجليزية لعدم توفر ترجمة عربية مراجعة له. تحقّق من الجهات الرسمية قبل التقديم.</TranslationNotice>
+      <div lang="en" dir="ltr" data-source-language="en">
       {country.id === "usa" ? (
         <UsaPathway />
       ) : country.id === "germany" ? (
@@ -376,6 +298,7 @@ export default function CountryDetail() {
       ) : country.id === "australia" ? (
         <AustraliaPathway />
       ) : null}
+      </div>
       {country.id !== "usa" &&
         country.id !== "germany" &&
         country.id !== "canada" &&

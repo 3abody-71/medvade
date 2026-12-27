@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -24,6 +25,7 @@ const inputClass =
 const selectClass = `${inputClass} appearance-none`;
 
 export default function Auth() {
+  const ui = useUi();
   const { user, configured } = useAuth();
   const { setProfile } = useApp();
   const navigate = useNavigate();
@@ -98,17 +100,17 @@ export default function Auth() {
         <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
           <CheckCircle2 className="mx-auto text-primary" size={42} />
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-            Signed in
+            {ui("Signed in")}
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight">
-            Welcome back to medvade
+            {ui("Welcome back to medvade")}
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">{user.email}</p>
           <button
             className="btn-primary mt-7 rounded-xl px-5 py-3 text-sm"
             onClick={() => navigate("/profile")}
           >
-            Open my profile
+            {ui("Open my profile")}
           </button>
         </div>
       </section>
@@ -239,16 +241,16 @@ export default function Auth() {
 
   const title =
     mode === "sign-up"
-      ? "Create your medvade account"
+      ? ui("Create your medvade account")
       : mode === "reset"
-        ? "Reset your password"
-        : "Sign in to medvade";
+        ? ui("Reset your password")
+        : ui("Sign in to medvade");
   const subtitle =
     mode === "sign-up"
-      ? "Build a private pathway profile so your next steps are easier to plan."
+      ? ui("Build a private pathway profile so your next steps are easier to plan.")
       : mode === "reset"
-        ? "We will send a secure reset link to your email."
-        : "Continue planning your medical pathway.";
+        ? ui("We will send a secure reset link to your email.")
+        : ui("Continue planning your medical pathway.");
 
   return (
     <section className="mx-auto grid max-w-6xl gap-8 py-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:py-12">
@@ -257,10 +259,10 @@ export default function Auth() {
           to="/"
           className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
         >
-          <ArrowLeft size={15} /> Back to medvade
+          <ArrowLeft size={15} /> {ui("Back to medvade")}
         </Link>
         <p className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-          Your private pathway space
+          {ui("Your private pathway space")}
         </p>
         <h1 className="mt-3 max-w-xl text-4xl font-extrabold tracking-tight sm:text-5xl">
           {title}
@@ -271,15 +273,15 @@ export default function Auth() {
         <div className="mt-8 grid gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-3">
             <ShieldCheck className="text-primary" size={19} />
-            Secure account and private profile data
+            {ui("Secure account and private profile data")}
           </div>
           <div className="flex items-center gap-3">
             <KeyRound className="text-primary" size={19} />
-            Your plan works across your devices
+            {ui("Your plan works across your devices")}
           </div>
           <div className="flex items-center gap-3">
             <GraduationCap className="text-primary" size={19} />
-            Guidance built around your medical journey
+            {ui("Guidance built around your medical journey")}
           </div>
         </div>
       </div>
@@ -291,26 +293,26 @@ export default function Auth() {
               <Check size={17} />
             </span>
             <div>
-              <p className="text-sm font-extrabold">A few details, a clearer route</p>
+              <p className="text-sm font-extrabold">{ui("A few details, a clearer route")}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Your answers personalize your pathway workspace.
+                {ui("Your answers personalize your pathway workspace.")}
               </p>
             </div>
           </div>
         )}
         {!configured && (
           <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            Authentication is waiting for the GitHub Pages environment variables.
+            {ui("Authentication is waiting for the GitHub Pages environment variables.")}
           </div>
         )}
         {error && (
           <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            {error}
+            {ui(error)}
           </div>
         )}
         {message && (
           <div role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
-            {message}
+            {ui(message)}
           </div>
         )}
 
@@ -319,92 +321,92 @@ export default function Auth() {
             <>
               <fieldset className="space-y-4">
                 <legend className="flex items-center gap-2 text-base font-extrabold">
-                  <UserRound size={18} className="text-primary" /> Basic information
+                  <UserRound size={18} className="text-primary" /> {ui("Basic information")}
                 </legend>
                 <p className="text-xs leading-5 text-muted-foreground">
-                  Use the name you want to see in your medvade workspace.
+                  {ui("Use the name you want to see in your medvade workspace.")}
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm font-bold">
-                    First name
-                    <input required className={inputClass} value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. Sara" autoComplete="given-name" />
+                    {ui("First name")}
+                    <input required className={inputClass} value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={ui("e.g. Sara")} autoComplete="given-name" />
                   </label>
                   <label className="block text-sm font-bold">
-                    Last name
-                    <input required className={inputClass} value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="e.g. Ahmed" autoComplete="family-name" />
+                    {ui("Last name")}
+                    <input required className={inputClass} value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder={ui("e.g. Ahmed")} autoComplete="family-name" />
                   </label>
                 </div>
               </fieldset>
 
               <fieldset className="space-y-4 border-t border-border pt-7">
                 <legend className="flex items-center gap-2 text-base font-extrabold">
-                  <Mail size={18} className="text-primary" /> Account details
+                  <Mail size={18} className="text-primary" /> {ui("Account details")}
                 </legend>
                 <label className="block text-sm font-bold">
-                  Email address
-                  <input required type="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+                  {ui("Email address")}
+                  <input required type="email" dir="ltr" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
                 </label>
                 <label className="block text-sm font-bold">
-                  Create a password
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">At least 6 characters</span>
-                  <input required minLength={6} type="password" className={inputClass} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create a secure password" autoComplete="new-password" />
+                  {ui("Create a password")}
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">{ui("At least 6 characters")}</span>
+                  <input required minLength={6} type="password" className={inputClass} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={ui("Create a secure password")} autoComplete="new-password" />
                 </label>
                 <div className="relative flex items-center gap-3 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+                  <span className="h-px flex-1 bg-border" /> {ui("or")} <span className="h-px flex-1 bg-border" />
                 </div>
                 <button type="button" disabled={busy || !configured} onClick={startGoogle} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
                   <span className="grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-extrabold text-[#4285F4] shadow-sm">G</span>
-                  Continue with Google
+                  {ui("Continue with Google")}
                 </button>
-                <p className="text-center text-xs text-muted-foreground">You can complete or update your pathway profile after Google sign-in.</p>
+                <p className="text-center text-xs text-muted-foreground">{ui("You can complete or update your pathway profile after Google sign-in.")}</p>
               </fieldset>
 
               <fieldset className="space-y-4 border-t border-border pt-7">
                 <legend className="flex items-center gap-2 text-base font-extrabold">
-                  <GraduationCap size={18} className="text-primary" /> Medical student profile
+                  <GraduationCap size={18} className="text-primary" /> {ui("Medical student profile")}
                 </legend>
                 <p className="text-xs leading-5 text-muted-foreground">
-                  This helps us organize the right pathway context for you.
+                  {ui("This helps us organize the right pathway context for you.")}
                 </p>
                 <label className="block text-sm font-bold">
-                  Medical school
-                  <input required className={inputClass} value={medicalSchool} onChange={(e) => setMedicalSchool(e.target.value)} placeholder="University or medical school" />
+                  {ui("Medical school")}
+                  <input required className={inputClass} value={medicalSchool} onChange={(e) => setMedicalSchool(e.target.value)} placeholder={ui("University or medical school")} />
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm font-bold">
-                    Current year
+                    {ui("Current year")}
                     <select required className={selectClass} value={currentStudyYear} onChange={(e) => setCurrentStudyYear(e.target.value)}>
-                      <option value="">Select your year</option>
-                      <option>Pre-medical / foundation</option>
-                      <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option>
-                      <option>Internship / foundation year</option><option>Graduated</option>
+                      <option value="">{ui("Select your year")}</option>
+                      <option value="Pre-medical / foundation">{ui("Pre-medical / foundation")}</option>
+                      <option value="Year 1">{ui("Year 1")}</option><option value="Year 2">{ui("Year 2")}</option><option value="Year 3">{ui("Year 3")}</option><option value="Year 4">{ui("Year 4")}</option><option value="Year 5">{ui("Year 5")}</option><option value="Year 6">{ui("Year 6")}</option>
+                      <option value="Internship / foundation year">{ui("Internship / foundation year")}</option><option value="Graduated">{ui("Graduated")}</option>
                     </select>
                   </label>
                   <label className="block text-sm font-bold">
-                    Country of study
-                    <input required className={inputClass} value={countryOfStudy} onChange={(e) => setCountryOfStudy(e.target.value)} placeholder="Where you study medicine" />
+                    {ui("Country of study")}
+                    <input required className={inputClass} value={countryOfStudy} onChange={(e) => setCountryOfStudy(e.target.value)} placeholder={ui("Where you study medicine")} />
                   </label>
                   <label className="block text-sm font-bold">
-                    Nationality
-                    <input required className={inputClass} value={nationality} onChange={(e) => setNationality(e.target.value)} placeholder="Your nationality" autoComplete="country-name" />
+                    {ui("Nationality")}
+                    <input required className={inputClass} value={nationality} onChange={(e) => setNationality(e.target.value)} placeholder={ui("Your nationality")} autoComplete="country-name" />
                   </label>
                   <label className="block text-sm font-bold">
-                    Expected graduation year
-                    <input required inputMode="numeric" pattern="[0-9]{4}" className={inputClass} value={expectedGraduationYear} onChange={(e) => setExpectedGraduationYear(e.target.value)} placeholder="e.g. 2028" />
+                    {ui("Expected graduation year")}
+                    <input required inputMode="numeric" pattern="[0-9]{4}" className={inputClass} value={expectedGraduationYear} onChange={(e) => setExpectedGraduationYear(e.target.value)} placeholder={ui("e.g. 2028")} />
                   </label>
                   <label className="block text-sm font-bold sm:col-span-2">
-                    Target country
-                    <input required className={inputClass} value={targetCountry} onChange={(e) => setTargetCountry(e.target.value)} placeholder="Where you hope to train or work" />
+                    {ui("Target country")}
+                    <input required className={inputClass} value={targetCountry} onChange={(e) => setTargetCountry(e.target.value)} placeholder={ui("Where you hope to train or work")} />
                   </label>
                   <label className="block text-sm font-bold sm:col-span-2">
-                    Main goal
+                    {ui("Main goal")}
                     <select required className={selectClass} value={mainGoal} onChange={(e) => setMainGoal(e.target.value)}>
-                      <option value="">Choose your main goal</option>
-                      <option>Compare countries and choose a pathway</option>
-                      <option>Understand licensing and exams</option>
-                      <option>Find a residency or training route</option>
-                      <option>Plan immigration and relocation steps</option>
-                      <option>Build a stronger application profile</option>
+                      <option value="">{ui("Choose your main goal")}</option>
+                      <option value="Compare countries and choose a pathway">{ui("Compare countries and choose a pathway")}</option>
+                      <option value="Understand licensing and exams">{ui("Understand licensing and exams")}</option>
+                      <option value="Find a residency or training route">{ui("Find a residency or training route")}</option>
+                      <option value="Plan immigration and relocation steps">{ui("Plan immigration and relocation steps")}</option>
+                      <option value="Build a stronger application profile">{ui("Build a stronger application profile")}</option>
                     </select>
                   </label>
                 </div>
@@ -413,7 +415,7 @@ export default function Auth() {
               <label className="flex items-start gap-3 border-t border-border pt-7 text-sm leading-6">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-primary" />
                 <span>
-                  I agree to the <Link className="font-bold text-primary hover:underline" to="/privacy#terms">Terms of Use</Link> and acknowledge the <Link className="font-bold text-primary hover:underline" to="/privacy">Privacy Policy</Link>. I understand that medvade provides educational pathway information, not legal, immigration, employment, financial, or medical advice.
+                  {ui("I agree to the")} <Link className="font-bold text-primary hover:underline" to="/privacy#terms">{ui("Terms of Use")}</Link> {ui("and acknowledge the")} <Link className="font-bold text-primary hover:underline" to="/privacy">{ui("Privacy Policy")}</Link>{ui(". I understand that medvade provides educational pathway information, not legal, immigration, employment, financial, or medical advice.")}
                 </span>
               </label>
             </>
@@ -422,13 +424,13 @@ export default function Auth() {
           {mode !== "sign-up" && (
             <>
               <label className="block text-sm font-bold">
-                Email address
-                <input required type="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+                {ui("Email address")}
+                <input required type="email" dir="ltr" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
               </label>
               {mode !== "reset" && (
                 <label className="block text-sm font-bold">
-                  Password
-                  <input required minLength={6} type="password" className={inputClass} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" autoComplete="current-password" />
+                  {ui("Password")}
+                  <input required minLength={6} type="password" className={inputClass} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={ui("Your password")} autoComplete="current-password" />
                 </label>
               )}
             </>
@@ -436,20 +438,20 @@ export default function Auth() {
 
           <button disabled={busy || !configured} className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" type="submit">
             {busy && <Loader2 size={16} className="animate-spin" />}
-            {mode === "sign-up" ? <>Create my account <ArrowRight size={16} /></> : mode === "reset" ? "Send reset link" : "Sign in"}
+            {mode === "sign-up" ? <>{ui("Create my account")} <ArrowRight size={16} /></> : mode === "reset" ? ui("Send reset link") : ui("Sign in")}
           </button>
         </form>
 
         {mode === "sign-in" && (
           <>
-            <div className="my-5 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
-            <button type="button" disabled={busy || !configured} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={startGoogle}>Continue with Google</button>
+            <div className="my-5 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-muted-foreground"><span className="h-px flex-1 bg-border" />{ui("or")}<span className="h-px flex-1 bg-border" /></div>
+            <button type="button" disabled={busy || !configured} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={startGoogle}>{ui("Continue with Google")}</button>
           </>
         )}
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-sm font-bold">
-          {mode === "sign-in" && <><button type="button" className="text-primary hover:underline" onClick={() => setMode("reset")}>Forgot password?</button><button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-up")}>Create account</button></>}
-          {mode === "sign-up" && <button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-in")}>Already have an account? Sign in</button>}
-          {mode === "reset" && <button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-in")}>Back to sign in</button>}
+          {mode === "sign-in" && <><button type="button" className="text-primary hover:underline" onClick={() => setMode("reset")}>{ui("Forgot password?")}</button><button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-up")}>{ui("Create account")}</button></>}
+          {mode === "sign-up" && <button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-in")}>{ui("Already have an account? Sign in")}</button>}
+          {mode === "reset" && <button type="button" className="text-primary hover:underline" onClick={() => setMode("sign-in")}>{ui("Back to sign in")}</button>}
         </div>
         {mode === "sign-in" && (
           <button type="button" disabled={busy || !configured || !email} className="btn-quiet mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={async () => {
@@ -458,7 +460,7 @@ export default function Auth() {
             const { error: linkError } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: `${siteUrl}/medvade/auth` } });
             setBusy(false);
             if (linkError) setError(linkError.message); else setMessage("Login link sent. Check your email and open the link on this device.");
-          }}>Send me a login link</button>
+          }}>{ui("Send me a login link")}</button>
         )}
       </div>
     </section>
