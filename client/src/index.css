@@ -1682,3 +1682,8 @@ button:disabled {
 :dir(rtl):is(.eyebrow, .topbar-link, .uppercase) { letter-spacing: normal; }
 html[lang="ar"] [lang="en"] { text-align: start; }
 html[lang="ar"] :is(main, header, footer) { overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .community-sort-row .community-filter { align-self: flex-start; max-width: 100%; }
+  .community-filter select { min-width: 0; }
+}

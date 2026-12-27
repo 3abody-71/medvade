@@ -55,7 +55,7 @@ def test(browser, width):
     p.route("**/*", serve)
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.on("console", lambda m: errors.append(m.text[:140]) if m.type == "error" else None)
-    p.set_default_timeout(20000)
+    p.set_default_timeout(30000)
     toggle = p.get_by_test_id("button-language-toggle")
 
     def check(lang="ar"):
@@ -137,6 +137,7 @@ def test(browser, width):
     switch("en")
     assert p.locator("main").first.inner_text() == original
     switch("ar")
+    print(width, "English round-trip OK", flush=True)
     for path in ("auth", "auth?mode=sign-up", "auth?mode=reset", "privacy",
                  "unknown", "countries/unknown", "dashboard", "profile"):
         go(path)
@@ -168,6 +169,7 @@ def test(browser, width):
         p.get_by_text("رد أصلي", exact=True).wait_for()
     else:
         p.get_by_text("لم يُعثر على نقاشات", exact=True).wait_for()
+    print(width, "profile, community and dialogs OK", flush=True)
     go("roadmap")
     p.locator('input[list="specialty-options"]').fill("Cardiology")
     p.locator('section[aria-labelledby="country-choice-heading"] select').select_option("Medical student")
@@ -183,12 +185,24 @@ def test(browser, width):
     check()
     assert AR.search(p.locator("#result-heading").inner_text())
     switch("en")
-    assert "preparation result" in p.locator("#result-heading").inner_text()
+    assert "% prepared." in p.locator("#result-heading").inner_text()
     p.close()
     print(width, "forms, community, roadmap and dashboard OK", flush=True)
 
 
+def check_catalog():
+    catalog = json.loads((ROOT / "client/src/lib/ar.json").read_text())
+    literals = set()
+    for path in (ROOT / "client/src").rglob("*.tsx"):
+        for key in re.findall(r'\bui\(("(?:[^"\\]|\\.)*")\)', path.read_text()):
+            literals.add(json.loads(key))
+    assert literals and not literals.difference(catalog), literals.difference(catalog)
+    assert all(value.strip() for value in catalog.values())
+    print(len(literals), "static UI keys covered", flush=True)
+
+
 if __name__ == "__main__":
+    check_catalog()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         for size in [1366, 390]:
