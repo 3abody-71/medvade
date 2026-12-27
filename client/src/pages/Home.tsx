@@ -1,3 +1,5 @@
+import { ARABIC_PATHWAYS } from "../data/arabicPathways";
+import { useUi } from "../lib/useUi";
 import { Link } from "react-router-dom";
 import {
   BookOpen,
@@ -32,7 +34,7 @@ function StatRow({
         <Icon size={13} />
         {label}
       </div>
-      <div className="mt-0.5 text-sm font-bold">{value}</div>
+      <div className="mt-0.5 text-sm font-bold"><bdi>{value}</bdi></div>
     </div>
   );
 }
@@ -46,6 +48,7 @@ function CountryCard({
   index: number;
   isArabic: boolean;
 }) {
+  const ui = useUi();
   const displayName = countryName(country.id, country.name, isArabic);
   return (
     <article
@@ -59,7 +62,7 @@ function CountryCard({
       >
         <img
           src={assetPath(country.image)}
-          alt={`${displayName} medical pathway`}
+          alt={isArabic ? `المسار الطبي في ${displayName}` : `${displayName} medical pathway`}
           className={`country-card-image-img ${country.id === "usa" ? "country-card-image-usa" : ""} ${country.id === "uk" ? "country-card-image-uk" : ""}`}
           loading="lazy"
         />
@@ -76,25 +79,25 @@ function CountryCard({
           <span>
             <span className="block text-sm font-extrabold">{displayName}</span>
             <span className="mt-0.5 block text-xs text-muted-foreground">
-              {country.region}
+              {ui(country.region)}
             </span>
           </span>
         </Link>
       </div>
       <Link to={`/countries/${country.id}`} className="block flex-1 p-4 pt-3">
         <p className="country-card-summary mt-4 text-xs leading-5 text-muted-foreground">
-          {country.summary}
+          {isArabic ? ARABIC_PATHWAYS[country.id]?.intro ?? country.summary : country.summary}
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <StatRow
             icon={Calendar}
             label={uiText(isArabic, "Residency range", "مدة الإقامة")}
-            value={country.residencyRange}
+            value={isArabic ? country.residencyRange.replace("years", "سنوات") : country.residencyRange}
           />
           <StatRow
             icon={Banknote}
             label={uiText(isArabic, "Resident salary", "راتب الطبيب المقيم")}
-            value={country.salaryRange}
+            value={isArabic ? country.salaryRange.replace("during residency", "خلال الإقامة").replace("during training", "خلال التدريب") : country.salaryRange}
           />
         </div>
       </Link>
@@ -131,6 +134,7 @@ function CountryCard({
 }
 
 export default function Home() {
+  const ui = useUi();
   const { profile, isArabic } = useApp();
   const firstName = profile.firstName.trim();
   const orderedCountries = countries
@@ -148,7 +152,7 @@ export default function Home() {
         </div>
         <img
           src={assetPath("/assets/media/hero-medical-students_cfadeffa.jpg")}
-          alt="Medical students working together in a hospital"
+          alt={ui("Medical students working together in a hospital")}
           className="home-hero-photo"
           aria-hidden="true"
         />

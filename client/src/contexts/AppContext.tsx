@@ -165,8 +165,11 @@ function loadJson<T>(key: string, fallback: T): T {
 }
 
 function loadLanguage(): Language {
-  const storedLanguage = localStorage.getItem("medvade-language");
-  return storedLanguage === "ar" ? "ar" : "en";
+  try {
+    return localStorage.getItem("medvade-language") === "ar" ? "ar" : "en";
+  } catch {
+    return "en";
+  }
 }
 
 function localSnapshot(
@@ -333,7 +336,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("medvade-language", language);
+    document.title = language === "ar" ? "medvade — مسارات الدول لخريجي الطب" : "medvade — Country pathways for medical graduates";
+    try {
+      localStorage.setItem("medvade-language", language);
+    } catch {
+      // Language switching still works in memory when storage is unavailable.
+    }
   }, [language]);
 
   useEffect(() => {

@@ -202,7 +202,24 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+// GitHub Pages has no SPA rewrite. Use the same compiled entry point on
+// deep links, preserving the pathname, query and hash for BrowserRouter.
+const pagesFallback: Plugin = {
+  name: "medvade-pages-fallback",
+  apply: "build",
+  writeBundle(options) {
+    if (!options.dir) return;
+    fs.copyFileSync(path.join(options.dir, "index.html"), path.join(options.dir, "404.html"));
+  },
+};
+
+const plugins = [
+  react(),
+  jsxLocPlugin(),
+  process.env.GITHUB_ACTIONS ? pagesFallback : vitePluginManusRuntime(),
+  vitePluginManusDebugCollector(),
+  vitePluginStorageProxy(),
+];
 
 export default defineConfig({
   // GitHub Pages serves this project from /medvade/; local/Manus builds stay at /

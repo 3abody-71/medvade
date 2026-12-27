@@ -1,3 +1,4 @@
+import { countryName } from "../lib/i18n";
 import { ArrowRight, MapPinned, ShieldCheck, Stethoscope } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApp } from "../contexts/AppContext";
@@ -44,17 +45,17 @@ export default function CareerRoadmap() {
           </div>
           {latestSaved && latestCountry && (
             <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-              <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-[7px] border-primary/15 border-t-primary text-xl font-black text-primary" aria-label={`${latestSaved[1].percentage}% pathway progress`}>{latestSaved[1].percentage}%</div>
+              <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-[7px] border-primary/15 border-t-primary text-xl font-black text-primary" aria-label={isArabic ? `تقدم المسار ${latestSaved[1].percentage}٪` : `${latestSaved[1].percentage}% pathway progress`}>{latestSaved[1].percentage}%</div>
               <div>
-                <p className="text-xs font-extrabold">{isArabic ? `تقدمك في مسار ${latestCountry.name}` : `${latestCountry.name} pathway progress`}</p>
+                <p className="text-xs font-extrabold">{isArabic ? `تقدمك في مسار ${countryName(latestCountry.id, latestCountry.name, true)}` : `${latestCountry.name} pathway progress`}</p>
                 <p className="mt-1 text-[11px] text-muted-foreground">{latestSaved[1].gatesMet}/{latestSaved[1].gatesTotal} {isArabic ? "بوابات أهلية مكتملة" : "eligibility gates complete"}{latestSaved[1].specialty ? ` · ${latestSaved[1].specialty}` : ""}</p>
-                <p className="mt-2 text-[10px] font-bold text-primary">{isArabic ? "آخر نتيجة محفوظة — افتح Roadmap لتحديثها" : "Saved result — open Roadmap to update it"}</p>
+                <p className="mt-2 text-[10px] font-bold text-primary">{isArabic ? "آخر نتيجة محفوظة — افتح خريطة المسار لتحديثها" : "Saved result — open Roadmap to update it"}</p>
               </div>
             </div>
           )}
         </div>
         <Link to="/roadmap" className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-extrabold">
-          {isArabic ? "افتح Roadmap" : "Open Career Roadmap"} <ArrowRight size={15} />
+          {isArabic ? "افتح خريطة المسار" : "Open Career Roadmap"} <ArrowRight size={15} />
         </Link>
       </div>
     </section>

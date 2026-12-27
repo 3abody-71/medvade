@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
@@ -34,6 +35,7 @@ const MENTORS = [
 ];
 
 export default function Mentors() {
+  const ui = useUi();
   const [searchParams] = useSearchParams();
   const selectedCountryId = searchParams.get("country");
   const selectedCountry = countries.find((country) => country.id === selectedCountryId);
@@ -48,22 +50,20 @@ export default function Mentors() {
         <div className="absolute -bottom-28 left-1/3 h-56 w-56 rounded-full border-[20px] border-[#8dd8ed]/10" aria-hidden="true" />
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/70">
-            <Users size={14} /> Mentor guidance
+            <Users size={14} /> {ui("Mentor guidance")}
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Find the right guidance for your next step.
+            {ui("Find the right guidance for your next step.")}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-white/75">
-            Explore mentor categories for country pathways, specialties, exams,
-            and applications. Start with the area where you need the clearest
-            direction.
+            {ui("Explore mentor categories for country pathways, specialties, exams, and applications. Start with the area where you need the clearest direction.")}
           </p>
           <Link
             to="/questions"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-[#17617e] shadow-lg transition-transform hover:-translate-y-0.5"
             data-testid="link-mentors-question"
           >
-            Tell us what you need <ArrowRight size={14} />
+            {ui("Tell us what you need")} <ArrowRight size={14} />
           </Link>
         </div>
       </section>
@@ -71,25 +71,23 @@ export default function Mentors() {
       <section>
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Mentor categories</p>
+            <p className="eyebrow">{ui("Mentor categories")}</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight">
-              Choose a starting point
+              {ui("Choose a starting point")}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-              Pick the kind of support that best matches the decision in front
-              of you.
+              {ui("Pick the kind of support that best matches the decision in front of you.")}
             </p>
           </div>
         </div>
 
         <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/[0.06] p-5 sm:p-6">
-          <p className="eyebrow">Country mentors</p>
+          <p className="eyebrow">{ui("Country mentors")}</p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight">
-            {selectedCountry ? `${selectedCountry.name} mentor` : "Choose a country mentor"}
+            {selectedCountry ? `${selectedCountry.name} mentor` : ui("Choose a country mentor")}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Connect your destination to practical guidance on licensing, exams,
-            documents, applications, and the next step in that country’s route.
+            {ui("Connect your destination to practical guidance on licensing, exams, documents, applications, and the next step in that country’s route.")}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {countryMentors.map((country) => (
@@ -104,12 +102,12 @@ export default function Mentors() {
                     {country.flag}
                   </span>
                   <span className="rounded-full bg-secondary/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                    Mentor
+                    {ui("Mentor")}
                   </span>
                 </div>
-                <h3 className="mt-4 text-base font-extrabold">{country.name} mentor</h3>
+                <h3 className="mt-4 text-base font-extrabold">{country.name} {ui("mentor")}</h3>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Guidance for the {country.name} medical pathway.
+                  {ui("Guidance for the")} {country.name} {ui("medical pathway.")}
                 </p>
               </Link>
             ))}
@@ -127,7 +125,7 @@ export default function Mentors() {
                   {mentor.initials}
                 </span>
                 <span className="rounded-full bg-secondary/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                  Mentor
+                  {ui("Mentor")}
                 </span>
               </div>
               <h3 className="mt-5 text-lg font-extrabold tracking-tight">
@@ -144,7 +142,7 @@ export default function Mentors() {
                 className="btn-quiet mt-5 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
                 data-testid={`link-mentor-interest-${mentor.initials.toLowerCase()}`}
               >
-                <MessageCircle size={13} /> I’m interested
+                <MessageCircle size={13} /> {ui("I’m interested")}
               </Link>
             </article>
           ))}
@@ -180,9 +178,9 @@ export default function Mentors() {
       <section className="rounded-2xl border border-primary/15 bg-primary/[0.06] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-extrabold tracking-tight">Not sure where to start?</p>
+            <p className="text-sm font-extrabold tracking-tight">{ui("Not sure where to start?")}</p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Ask a question first and use it to shape your future mentor conversation.
+              {ui("Ask a question first and use it to shape your future mentor conversation.")}
             </p>
           </div>
           <Link
@@ -190,7 +188,7 @@ export default function Mentors() {
             className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs"
             data-testid="link-mentors-ask-question"
           >
-            Ask a question <ArrowRight size={13} />
+            {ui("Ask a question")} <ArrowRight size={13} />
           </Link>
         </div>
       </section>

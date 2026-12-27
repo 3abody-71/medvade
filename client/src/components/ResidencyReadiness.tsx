@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { useMemo } from "react";
 import {
   AlertTriangle,
@@ -24,6 +25,7 @@ function statusFor(
 }
 
 export default function ResidencyReadiness() {
+  const ui = useUi();
   const { profile, setProfile } = useApp();
   const factors = useMemo(() => readinessFactorsFor(profile), [profile]);
   const score = useMemo(
@@ -66,19 +68,15 @@ export default function ResidencyReadiness() {
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-2xl">
-          <div className="eyebrow">Residency readiness interview</div>
+          <div className="eyebrow">{ui("Residency readiness interview")}</div>
           <h3
             id="residency-readiness-heading"
             className="mt-2 text-xl font-extrabold tracking-tight"
           >
-            Answer the questions that determine how prepared your application
-            is.
+            {ui("Answer the questions that determine how prepared your application is.")}
           </h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Tell us about your exams, research, electives, documents,
-            experience, and programme fit. The index measures documented
-            preparation for your selected country and cycle; it is not a match
-            probability.
+            {ui("Tell us about your exams, research, electives, documents, experience, and programme fit. The index measures documented preparation for your selected country and cycle; it is not a match probability.")}
           </p>
         </div>
         <div className="flex min-w-[220px] items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
@@ -86,13 +84,13 @@ export default function ResidencyReadiness() {
             {score.percentage}%
           </div>
           <div>
-            <p className="text-xs font-extrabold">Readiness index</p>
+            <p className="text-xs font-extrabold">{ui("Readiness index")}</p>
             <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
-              {score.verified} verified · {score.inProgress} in progress ·{" "}
-              {score.total} checks
+              {score.verified} {ui("verified ·")} {score.inProgress} {ui("in progress ·")}{" "}
+              {score.total} {ui("checks")}
             </p>
             <p className="mt-1 text-[10px] font-bold text-primary">
-              Not a guaranteed match score
+              {ui("Not a guaranteed match score")}
             </p>
           </div>
         </div>
@@ -101,7 +99,7 @@ export default function ResidencyReadiness() {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="rounded-lg border border-border bg-background/55 p-3">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-            Target cycle
+            {ui("Target cycle")}
           </span>
           <input
             value={profile.residencyCycle}
@@ -111,14 +109,14 @@ export default function ResidencyReadiness() {
                 residencyCycle: event.target.value,
               }))
             }
-            placeholder="e.g. 2027"
+            placeholder={ui("e.g. 2027")}
             className="mt-2 h-9 w-full rounded-md border border-border bg-card px-2.5 text-xs outline-hidden focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
-            aria-label="Target residency cycle"
+            aria-label={ui("Target residency cycle")}
           />
         </label>
         <div className="rounded-lg border border-border bg-background/55 p-3">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-            Official gates verified
+            {ui("Official gates verified")}
           </span>
           <p className="mt-2 text-lg font-extrabold">
             {score.gatesMet}/{score.gatesTotal}
@@ -129,13 +127,13 @@ export default function ResidencyReadiness() {
         </div>
         <div className="rounded-lg border border-border bg-background/55 p-3">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-            Competitive evidence
+            {ui("Competitive evidence")}
           </span>
           <p className="mt-2 text-lg font-extrabold">
             {score.competitiveDocumented}/{score.competitiveTotal}
           </p>
           <p className="text-[10px] text-muted-foreground">
-            Documented context for the named programme.
+            {ui("Documented context for the named programme.")}
           </p>
         </div>
       </div>
@@ -144,7 +142,7 @@ export default function ResidencyReadiness() {
         <Info size={15} className="mt-0.5 shrink-0 text-amber-600" />
         <p>
           <strong className="text-foreground">
-            How to read this percentage:
+            {ui("How to read this percentage:")}
           </strong>{" "}
           verified checks count fully and in-progress checks count halfway. This
           is a transparent product-defined preparation measure, not an official
@@ -156,7 +154,7 @@ export default function ResidencyReadiness() {
       {score.blockers.length > 0 && (
         <div className="mt-4 rounded-lg border border-destructive/20 bg-destructive/5 p-3">
           <p className="flex items-center gap-2 text-xs font-extrabold text-destructive">
-            <AlertTriangle size={14} /> Official checks needing attention
+            <AlertTriangle size={14} /> {ui("Official checks needing attention")}
           </p>
           <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
             {score.blockers.join(" · ")}. Add verified evidence only after
@@ -182,8 +180,8 @@ export default function ResidencyReadiness() {
                       className={`career-requirement-badge ${factor.official ? "mandatory" : "optional"}`}
                     >
                       {factor.official
-                        ? "Official gate"
-                        : "Competitive context"}
+                        ? ui("Official gate")
+                        : ui("Competitive context")}
                     </span>
                   </div>
                   <p className="mt-2 text-xs font-bold leading-5 text-foreground">
@@ -198,7 +196,7 @@ export default function ResidencyReadiness() {
                     className="sr-only"
                     htmlFor={`readiness-status-${factor.key}`}
                   >
-                    Status for {factor.label}
+                    {ui("Status for")} {factor.label}
                   </label>
                   <select
                     id={`readiness-status-${factor.key}`}

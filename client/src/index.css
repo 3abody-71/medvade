@@ -1197,7 +1197,7 @@ button:disabled {
   color: hsl(var(--muted-foreground));
   font-size: 0.78rem;
   font-weight: 700;
-  text-align: left;
+  text-align: start;
 }
 .community-topic-nav button:hover {
   background: hsl(var(--secondary) / 0.55);
@@ -1405,7 +1405,7 @@ button:disabled {
   column-gap: 0.45rem;
   width: 100%;
   padding: 0.55rem 0;
-  text-align: left;
+  text-align: start;
 }
 .community-room:hover strong {
   color: hsl(var(--primary));
@@ -1540,8 +1540,8 @@ button:disabled {
 .community-notice { display:flex; align-items:center; gap:.5rem; margin:-1rem 0 1rem; border:1px solid #b8ded7; border-radius:.75rem; background:#effaf7; padding:.7rem .9rem; color:#176b63; font-size:.75rem; font-weight:700; }
 .community-filter-row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:.7rem 0 .9rem; }
 .community-filter, .community-select { position:relative; display:inline-flex; align-items:center; gap:.45rem; color:hsl(var(--muted-foreground)); font-size:.72rem; font-weight:700; }
-.community-filter select, .community-select select { appearance:none; border:1px solid var(--community-line); border-radius:.55rem; background:hsl(var(--card)); padding:.52rem 1.8rem .52rem .7rem; color:hsl(var(--foreground)); font-size:.72rem; font-weight:700; outline:none; }
-.community-filter > svg, .community-select > svg { pointer-events:none; position:absolute; right:.55rem; }
+.community-filter select, .community-select select { appearance:none; border:1px solid var(--community-line); border-radius:.55rem; background:hsl(var(--card)); padding-block:.52rem; padding-inline:.7rem 1.8rem; color:hsl(var(--foreground)); font-size:.72rem; font-weight:700; outline:none; }
+.community-filter > svg, .community-select > svg { pointer-events:none; position:absolute; inset-inline-end:.55rem; }
 .community-comment-input { min-width:0; flex:1; border:1px solid var(--community-line); border-radius:.65rem; background:hsl(var(--card)); color:hsl(var(--foreground)); padding:.6rem .75rem; font-size:.75rem; outline:none; }
 .community-comment-input:focus, .community-filter select:focus, .community-select select:focus { border-color:#71b6c5; box-shadow:0 0 0 3px rgba(74,159,181,.12); }
 .community-comments { margin-top:.8rem; border-top:1px solid var(--community-line); padding-top:.8rem; }
@@ -1676,3 +1676,9 @@ button:disabled {
   .export-brand { break-inside: avoid; }
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+/* Mirror navigation in Arabic while keeping the original guides LTR. */
+:dir(rtl):is(.lucide-arrow-left, .lucide-arrow-right) { transform: scaleX(-1); }
+:dir(rtl):is(.eyebrow, .topbar-link, .uppercase) { letter-spacing: normal; }
+html[lang="ar"] [lang="en"] { text-align: start; }
+html[lang="ar"] :is(main, header, footer) { overflow-wrap: anywhere; }

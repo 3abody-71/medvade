@@ -1,3 +1,5 @@
+import { useApp } from "../contexts/AppContext";
+import { useUi } from "../lib/useUi";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -96,6 +98,8 @@ function SafeImage({
 }
 
 export default function CanadaPathway() {
+  const ui = useUi();
+  const { language, isArabic } = useApp();
   return (
     <div className="space-y-10">
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
@@ -122,13 +126,13 @@ export default function CanadaPathway() {
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center p-6 sm:p-8">
-            <div className="eyebrow">Guide / contents</div>
+          <div lang={language} dir={isArabic ? "rtl" : "ltr"} className="flex flex-col justify-center p-6 sm:p-8">
+            <div className="eyebrow">{ui("Guide / contents")}</div>
             <h2 className="mt-2 text-xl font-extrabold">
-              What is on this page?
+              {ui("What is on this page?")}
             </h2>
             <PathwayContents
-              ariaLabel="Canada guide contents"
+              ariaLabel={ui("Canada guide contents")}
               items={canadaPageContents}
             />
           </div>
@@ -702,7 +706,7 @@ export default function CanadaPathway() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
                   >
-                    Official site <ArrowUpRight size={13} />
+                    <span lang={language}>{ui("Official site")}</span> <ArrowUpRight size={13} />
                   </a>
                   <a
                     href={hospital.photoUrl}

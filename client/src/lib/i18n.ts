@@ -12,7 +12,10 @@ export const ARABIC_COUNTRY_NAMES: Record<string, string> = {
   norway: "النرويج",
   sweden: "السويد",
   netherlands: "هولندا",
-  newzealand: "نيوزيلندا",
+  egypt: "مصر",
+  sudan: "السودان",
+  austria: "النمسا",
+  "new-zealand": "نيوزيلندا",
 };
 
 export function countryName(

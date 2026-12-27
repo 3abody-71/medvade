@@ -1,3 +1,4 @@
+import { useUi } from "../lib/useUi";
 import { ArrowLeft, ArrowRight, BookOpen, FileText } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import countries from "../data/countries.json";
@@ -7,6 +8,7 @@ import { countryName, uiText } from "../lib/i18n";
 import { useApp } from "../contexts/AppContext";
 
 export default function CountryPathwayInfo() {
+  const ui = useUi();
   const { id } = useParams<{ id: string }>();
   const { isArabic } = useApp();
   const country = countries.find(item => item.id === id);
@@ -69,7 +71,7 @@ export default function CountryPathwayInfo() {
                   src={assetPath(
                     "/assets/usa/usmle/pathoma-anki-sketchy-collage.jpg"
                   )}
-                  alt="USMLE preparation books and resources"
+                  alt={ui("USMLE preparation books and resources")}
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -111,7 +113,7 @@ export default function CountryPathwayInfo() {
               <div className="h-28 bg-secondary">
                 <img
                   src={assetPath("/assets/uk/uk-prioritisation-hero.jpeg")}
-                  alt="Doctor working in an operating theatre"
+                  alt={ui("Doctor working in an operating theatre")}
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -157,7 +159,7 @@ export default function CountryPathwayInfo() {
               <div className="h-28 bg-secondary">
                 <img
                   src={assetPath("/assets/germany/states/germany-states-map.jpg")}
-                  alt="Map of the 16 German federal states"
+                  alt={ui("Map of the 16 German federal states")}
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -172,13 +174,13 @@ export default function CountryPathwayInfo() {
                   />
                 </div>
                 <p className="mt-5 text-[10px] font-extrabold uppercase tracking-wider text-primary">
-                  Germany / Doctors and states
+                  {ui("Germany / Doctors and states")}
                 </p>
                 <h3 className="mt-1 text-lg font-extrabold">
-                  Salaries, states, night shifts, and holidays
+                  {ui("Salaries, states, night shifts, and holidays")}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Compare gross and net pay, the largest medical markets, duty types, and annual leave.
+                  {ui("Compare gross and net pay, the largest medical markets, duty types, and annual leave.")}
                 </p>
               </div>
             </Link>

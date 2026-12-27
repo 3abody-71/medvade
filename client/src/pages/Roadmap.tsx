@@ -1,3 +1,5 @@
+import TranslationNotice from "../components/TranslationNotice";
+import { useUi } from "../lib/useUi";
 import { useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -54,6 +56,8 @@ function CountryCard({
   selected: boolean;
   onClick: () => void;
 }) {
+  const ui = useUi();
+  const { isArabic } = useApp();
   const gates = country.questions.filter(question => question.gate);
   const profileReady = Boolean(
     profile.nationality.trim() &&
@@ -65,44 +69,44 @@ function CountryCard({
     <button
       type="button"
       onClick={onClick}
-      className={`text-left rounded-2xl border p-5 transition ${selected ? "border-primary bg-primary/5 shadow-md" : "border-border bg-card hover:-translate-y-0.5 hover:border-primary/40"}`}
+      className={`text-start rounded-2xl border p-5 transition ${selected ? "border-primary bg-primary/5 shadow-md" : "border-border bg-card hover:-translate-y-0.5 hover:border-primary/40"}`}
     >
       <div className="flex items-center justify-between">
         <span className="block h-7 w-10 overflow-hidden rounded-md border border-border bg-secondary shadow-sm">
           <img
             src={assetPath(FLAG_IMAGES[country.id])}
-            alt={`${country.name} national flag`}
+            alt={isArabic ? `علم ${countryName(country.id, country.name, true)}` : `${country.name} national flag`}
             className="h-full w-full object-cover"
             onError={event => {
               event.currentTarget.style.display = "none";
-              event.currentTarget.parentElement?.setAttribute("aria-label", `${country.name} flag`);
+              event.currentTarget.parentElement?.setAttribute("aria-label", isArabic ? `علم ${countryName(country.id, country.name, true)}` : `${country.name} flag`);
               event.currentTarget.parentElement?.insertAdjacentText("afterbegin", country.flag);
             }}
           />
         </span>
         {selected && <CheckCircle2 size={19} className="text-primary" />}
       </div>
-      <h3 className="mt-3 text-lg font-extrabold">{country.name}</h3>
+      <h3 className="mt-3 text-lg font-extrabold">{countryName(country.id, country.name, isArabic)}</h3>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        {country.summary}
+        <bdi lang="en" dir="ltr">{country.summary}</bdi>
       </p>
       <div className="mt-4 space-y-2 text-[11px] leading-5 text-muted-foreground">
         <p>
           <span className="font-extrabold text-foreground">
-            Requirements assessed:
+            {ui("Requirements assessed:")}
           </span>{" "}
           {country.questions.length}
         </p>
         <p>
-          <span className="font-extrabold text-foreground">Entry gates:</span>{" "}
+          <span className="font-extrabold text-foreground">{ui("Entry gates:")}</span>{" "}
           {gates
             .slice(0, 3)
             .map(question => question.label)
             .join(" · ")}
         </p>
         <p>
-          <span className="font-extrabold text-foreground">Complexity:</span>{" "}
-          Not rated — no validated complexity scale is used.
+          <span className="font-extrabold text-foreground">{ui("Complexity:")}</span>{" "}
+          {ui("Not rated — no validated complexity scale is used.")}
         </p>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[10px] font-extrabold">
@@ -110,16 +114,15 @@ function CountryCard({
           className={`rounded-full border px-2 py-1 ${profileReady ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700" : "border-amber-500/20 bg-amber-500/10 text-amber-700"}`}
         >
           {profileReady
-            ? "Initial profile ready"
-            : "Needs initial verification"}
+            ? ui("Initial profile ready")
+            : ui("Needs initial verification")}
         </span>
         <span className="text-muted-foreground">
-          Reviewed {CARD_REVIEW_DATE}
+          {ui("Reviewed")} {isArabic ? "18 نوفمبر 2026" : CARD_REVIEW_DATE}
         </span>
       </div>
       <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
-        Initial status is not an eligibility decision. Confirm the linked
-        official rules for your exact profile.
+        {ui("Initial status is not an eligibility decision. Confirm the linked official rules for your exact profile.")}
       </p>
     </button>
   );
@@ -136,22 +139,23 @@ function QuestionCard({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const ui = useUi();
   return (
     <article className="rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-extrabold">{question.label}</h3>
+            <h3 className="text-sm font-extrabold"><bdi lang="en" dir="ltr">{question.label}</bdi></h3>
             <span
               className={`career-requirement-badge ${question.gate ? "mandatory" : "optional"}`}
             >
-              {question.gate ? "Eligibility gate" : "Competitive factor"}
+              {question.gate ? ui("Eligibility gate") : ui("Competitive factor")}
             </span>
           </div>
-          <p className="mt-2 text-sm font-bold leading-6">{question.prompt}</p>
+          <p className="mt-2 text-sm font-bold leading-6"><bdi lang="en" dir="ltr">{question.prompt}</bdi></p>
         </div>
         <span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
-          Weight {question.weight}
+          {ui("Weight")} {question.weight}
         </span>
       </div>
       {question.type === "select" ? (
@@ -161,9 +165,9 @@ function QuestionCard({
               key={choice.value}
               type="button"
               onClick={() => onChange(choice.value)}
-              className={`rounded-xl border px-3 py-3 text-left text-xs font-bold transition ${value === choice.value ? "border-primary bg-primary/10 text-primary" : "border-border bg-background/40 hover:border-primary/40"}`}
+              className={`rounded-xl border px-3 py-3 text-start text-xs font-bold transition ${value === choice.value ? "border-primary bg-primary/10 text-primary" : "border-border bg-background/40 hover:border-primary/40"}`}
             >
-              {choice.label}
+              <bdi lang="en" dir="ltr">{choice.label}</bdi>
             </button>
           ))}
         </div>
@@ -179,7 +183,7 @@ function QuestionCard({
         />
       )}
       <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-        {question.advice}
+        <bdi lang="en" dir="ltr">{question.advice}</bdi>
       </p>
       <a
         href={question.sourceUrl}
@@ -187,13 +191,14 @@ function QuestionCard({
         rel="noreferrer"
         className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-primary hover:underline"
       >
-        {question.sourceLabel} <ExternalLink size={11} />
+        <bdi lang="en" dir="ltr">{question.sourceLabel}</bdi> <ExternalLink size={11} />
       </a>
     </article>
   );
 }
 
 export default function Roadmap() {
+  const ui = useUi();
   const { profile, setProfile, isArabic } = useApp();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
@@ -312,13 +317,12 @@ export default function Roadmap() {
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="eyebrow">Personal Career Roadmap</div>
+          <div className="eyebrow">{ui("Personal Career Roadmap")}</div>
           <h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl">
-            Build Your Medical Career Roadmap
+            {ui("Build Your Medical Career Roadmap")}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Choose your destination and specialty. We’ll map the requirements,
-            identify your gaps, and build your personalized preparation plan.
+            {ui("Choose your destination and specialty. We’ll map the requirements, identify your gaps, and build your personalized preparation plan.")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -359,12 +363,13 @@ export default function Roadmap() {
           <h1>{uiText(isArabic, "Personal Career Roadmap", "خريطة المسار المهني الشخصية")}</h1>
           <p className="export-subtitle">{uiText(isArabic, "A personalized overview of your selected destination, assessment answers, and next steps.", "ملخص مخصص لوجهتك المختارة وإجابات التقييم والخطوات التالية.")}</p>
 
+          <TranslationNotice />
           <section className="export-summary">
             <h2>{uiText(isArabic, "Your pathway", "مسارك المهني")}</h2>
             <dl>
               <div><dt>{uiText(isArabic, "Destination", "الوجهة")}</dt><dd>{countryName(country.id, country.name, isArabic)}</dd></div>
-              {profile.targetSpecialty.trim() && <div><dt>{uiText(isArabic, "Specialty", "التخصص")}</dt><dd>{profile.targetSpecialty}</dd></div>}
-              {profile.graduationStatus && <div><dt>{uiText(isArabic, "Current career stage", "المرحلة المهنية الحالية")}</dt><dd>{profile.graduationStatus}</dd></div>}
+              {profile.targetSpecialty.trim() && <div><dt>{uiText(isArabic, "Specialty", "التخصص")}</dt><dd>{ui(profile.targetSpecialty)}</dd></div>}
+              {profile.graduationStatus && <div><dt>{uiText(isArabic, "Current career stage", "المرحلة المهنية الحالية")}</dt><dd>{ui(profile.graduationStatus)}</dd></div>}
               {profile.residencyCycle.trim() && <div><dt>{uiText(isArabic, "Target cycle", "دورة التقديم المستهدفة")}</dt><dd>{profile.residencyCycle}</dd></div>}
               {result && <div><dt>{uiText(isArabic, "Preparation score", "نتيجة الاستعداد")}</dt><dd>{result.percentage}% · {result.gatesMet}/{result.gatesTotal} {uiText(isArabic, "eligibility gates met", "بوابات أهلية مستوفاة")}</dd></div>}
             </dl>
@@ -376,7 +381,7 @@ export default function Roadmap() {
               {exportAnswers.map(({ question, displayAnswer, completed, inProgress }) => (
                 <li key={question.key} className="export-step">
                   <div className="export-step-heading">
-                    <strong>{question.label}</strong>
+                    <strong><bdi lang="en" dir="ltr">{question.label}</bdi></strong>
                     <span className={`export-status ${completed ? "done" : inProgress ? "progress" : "todo"}`}>
                       {completed
                         ? uiText(isArabic, "Completed", "مكتمل")
@@ -385,8 +390,8 @@ export default function Roadmap() {
                           : uiText(isArabic, "Incomplete", "غير مكتمل")}
                     </span>
                   </div>
-                  {displayAnswer && <p><b>{uiText(isArabic, "Your answer", "إجابتك")}:</b> {displayAnswer}</p>}
-                  {question.advice && !completed && <p className="export-advice">{question.advice}</p>}
+                  {displayAnswer && <p><b>{uiText(isArabic, "Your answer", "إجابتك")}:</b> <bdi lang="en" dir="ltr">{displayAnswer}</bdi></p>}
+                  {question.advice && !completed && <p className="export-advice"><bdi lang="en" dir="ltr">{question.advice}</bdi></p>}
                 </li>
               ))}
             </ol>
@@ -398,11 +403,11 @@ export default function Roadmap() {
               <ol className="export-recommendations">
                 {exportGaps.map(gap => (
                   <li key={gap.question.key}>
-                    <strong>{gap.question.label}: </strong>
+                    <strong><bdi lang="en" dir="ltr">{gap.question.label}</bdi>: </strong>
                     {gap.question.type === "number"
                       ? `${uiText(isArabic, "Reach", "الوصول إلى")} ${gap.target}`
                       : `${uiText(isArabic, "Target", "الهدف")}: ${gap.target}`}
-                    {gap.question.advice && <p>{gap.question.advice}</p>}
+                    {gap.question.advice && <p><bdi lang="en" dir="ltr">{gap.question.advice}</bdi></p>}
                   </li>
                 ))}
               </ol>
@@ -418,6 +423,7 @@ export default function Roadmap() {
         </article>
       )}
 
+      <TranslationNotice />
       <div className="mt-8 grid gap-2 sm:grid-cols-3">
         {["Build your profile", "Complete assessment", "Review your plan"].map(
           (label, index) => (
@@ -425,8 +431,8 @@ export default function Roadmap() {
               key={label}
               className={`rounded-xl border px-4 py-3 text-xs font-extrabold ${step === index ? "border-primary bg-primary/10 text-primary" : step > index ? "border-primary/20 bg-primary/5" : "border-border bg-card text-muted-foreground"}`}
             >
-              <span className="mr-2">{index + 1}</span>
-              {label}
+              <span className="me-2">{index + 1}</span>
+              {ui(label)}
             </div>
           )
         )}
@@ -440,11 +446,10 @@ export default function Roadmap() {
                 id="country-choice-heading"
                 className="text-xl font-extrabold"
               >
-                Start with your destination and career profile.
+                {ui("Start with your destination and career profile.")}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Your specialty and current stage determine which preparation
-                steps matter now and which can wait.
+                {ui("Your specialty and current stage determine which preparation steps matter now and which can wait.")}
               </p>
             </div>
             <Target className="hidden text-primary sm:block" />
@@ -452,18 +457,18 @@ export default function Roadmap() {
           <div className="mt-5 grid gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:grid-cols-3">
             <label className="rounded-xl border border-border bg-card p-3">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                Destination country
+                {ui("Destination country")}
               </span>
               <p className="mt-2 text-xs font-bold">
-                {country?.name || "Choose a country below"}
+                {country ? countryName(country.id, country.name, isArabic) : ui("Choose a country below")}
               </p>
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Country-specific licensing and entry rules
+                {ui("Country-specific licensing and entry rules")}
               </p>
             </label>
             <label className="rounded-xl border border-border bg-card p-3">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                Medical specialty
+                {ui("Medical specialty")}
               </span>
               <input
                 list="specialty-options"
@@ -474,18 +479,18 @@ export default function Roadmap() {
                     targetSpecialty: event.target.value,
                   }))
                 }
-                placeholder="e.g. Internal Medicine"
+                placeholder={ui("e.g. Internal Medicine")}
                 className="mt-2 h-9 w-full rounded-lg border border-border bg-background/50 px-2.5 text-xs outline-hidden focus:border-primary/50"
               />
               <datalist id="specialty-options">
                 {specialties.map(specialty => (
-                  <option key={specialty.id} value={specialty.name} />
+                  <option key={specialty.id} value={specialty.name} label={ui(specialty.name)} />
                 ))}
               </datalist>
             </label>
             <label className="rounded-xl border border-border bg-card p-3">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                Current academic / professional stage
+                {ui("Current academic / professional stage")}
               </span>
               <select
                 value={profile.graduationStatus}
@@ -497,10 +502,10 @@ export default function Roadmap() {
                 }
                 className="mt-2 h-9 w-full rounded-lg border border-border bg-background/50 px-2.5 text-xs outline-hidden focus:border-primary/50"
               >
-                <option value="">Select your current stage</option>
+                <option value="">{ui("Select your current stage")}</option>
                 {GRADUATION_STATUSES.map(status => (
                   <option key={status} value={status}>
-                    {status}
+                    {ui(status)}
                   </option>
                 ))}
               </select>
@@ -531,7 +536,7 @@ export default function Roadmap() {
               onClick={() => setStep(1)}
               className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Continue to assessment <ArrowRight size={14} />
+              {ui("Continue to assessment")} <ArrowRight size={14} />
             </button>
           </div>
         </section>
@@ -545,20 +550,18 @@ export default function Roadmap() {
         >
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
             <p className="text-xs font-extrabold uppercase tracking-wider text-primary">
-              {country.name} readiness interview
+              {countryName(country.id, country.name, isArabic)} {ui("readiness interview")}
             </p>
             <h2 id="requirements-heading" className="mt-2 text-2xl font-black">
-              Answer every requirement for this pathway.
+              {ui("Answer every requirement for this pathway.")}
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Start with your target specialty and cycle, then answer the
-              official eligibility gates and the competitive factors. Your
-              answers save automatically on this device.
+              {ui("Start with your target specialty and cycle, then answer the official eligibility gates and the competitive factors. Your answers save automatically on this device.")}
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label className="rounded-xl border border-border bg-card p-3">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                  Target specialty
+                  {ui("Target specialty")}
                 </span>
                 <input
                   value={profile.targetSpecialty}
@@ -568,13 +571,13 @@ export default function Roadmap() {
                       targetSpecialty: event.target.value,
                     }))
                   }
-                  placeholder="e.g. Internal Medicine"
+                  placeholder={ui("e.g. Internal Medicine")}
                   className="mt-2 h-10 w-full rounded-lg border border-border bg-background/50 px-3 text-xs outline-hidden focus:border-primary/50"
                 />
               </label>
               <label className="rounded-xl border border-border bg-card p-3">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                  Target cycle
+                  {ui("Target cycle")}
                 </span>
                 <input
                   value={profile.residencyCycle}
@@ -584,7 +587,7 @@ export default function Roadmap() {
                       residencyCycle: event.target.value,
                     }))
                   }
-                  placeholder="e.g. 2027"
+                  placeholder={ui("e.g. 2027")}
                   className="mt-2 h-10 w-full rounded-lg border border-border bg-background/50 px-3 text-xs outline-hidden focus:border-primary/50"
                 />
               </label>
@@ -607,7 +610,7 @@ export default function Roadmap() {
               onClick={() => setStep(0)}
               className="btn-quiet inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold"
             >
-              <ArrowLeft size={14} /> Change country
+              <ArrowLeft size={14} /> {ui("Change country")}
             </button>
             <button
               type="button"
@@ -617,7 +620,7 @@ export default function Roadmap() {
               }}
               className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-extrabold"
             >
-              Calculate my readiness <ArrowRight size={14} />
+              {ui("Calculate my readiness")} <ArrowRight size={14} />
             </button>
           </div>
         </section>
@@ -628,13 +631,13 @@ export default function Roadmap() {
           <div className="mb-5 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="eyebrow">Your Medical Career Roadmap</div>
+                <div className="eyebrow">{ui("Your Medical Career Roadmap")}</div>
                 <h2 className="mt-2 text-2xl font-black">
-                  {country.name} <span className="text-primary">→</span>{" "}
-                  {profile.targetSpecialty || "Specialty not selected"}
+                  {countryName(country.id, country.name, isArabic)} <span className="text-primary">→</span>{" "}
+                  {ui(profile.targetSpecialty) || ui("Specialty not selected")}
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {profile.graduationStatus || "Current stage not selected"}
+                  {ui(profile.graduationStatus) || ui("Current stage not selected")}
                   {profile.residencyCycle
                     ? ` · Target cycle ${profile.residencyCycle}`
                     : ""}
@@ -648,13 +651,13 @@ export default function Roadmap() {
                 }}
                 className="btn-quiet inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
               >
-                Edit profile <ArrowRight size={13} />
+                {ui("Edit profile")} <ArrowRight size={13} />
               </button>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-secondary/45 p-3">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                  Assessment progress
+                  {ui("Assessment progress")}
                 </p>
                 <p className="mt-1 text-xl font-black text-primary">
                   {result.percentage}%
@@ -662,7 +665,7 @@ export default function Roadmap() {
               </div>
               <div className="rounded-xl bg-secondary/45 p-3">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                  Eligibility checks
+                  {ui("Eligibility checks")}
                 </p>
                 <p className="mt-1 text-xl font-black">
                   {result.gatesMet}/{result.gatesTotal}
@@ -670,12 +673,12 @@ export default function Roadmap() {
               </div>
               <div className="rounded-xl bg-primary/5 p-3">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary">
-                  Next action
+                  {ui("Next action")}
                 </p>
                 <p className="mt-1 text-xs font-black">
                   {nextGap
                     ? nextGap.question.label
-                    : "Verify your target programme"}
+                    : ui("Verify your target programme")}
                 </p>
               </div>
             </div>
@@ -683,16 +686,15 @@ export default function Roadmap() {
               <div className="mt-4 flex flex-col gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary">
-                    Your next action
+                    {ui("Your next action")}
                   </p>
                   <p className="mt-1 text-sm font-black">
                     {nextGap.question.type === "number"
-                      ? `Reach ${nextGap.target} for ${nextGap.question.label}`
+                      ? isArabic ? `الوصول إلى ${nextGap.target} في ${nextGap.question.label}` : `Reach ${nextGap.target} for ${nextGap.question.label}`
                       : `${nextGap.question.label}: ${nextGap.target}`}
                   </p>
                   <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                    This is the largest current score gap. Fixing it could raise
-                    the estimated result to {nextGap.projectedPercentage}%.
+                    {ui("This is the largest current score gap. Fixing it could raise the estimated result to")} {nextGap.projectedPercentage}%.
                   </p>
                 </div>
                 <button
@@ -703,7 +705,7 @@ export default function Roadmap() {
                   }}
                   className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-extrabold"
                 >
-                  Continue assessment <ArrowRight size={13} />
+                  {ui("Continue assessment")} <ArrowRight size={13} />
                 </button>
               </div>
             )}
@@ -711,10 +713,10 @@ export default function Roadmap() {
           <div className="grid gap-5 lg:grid-cols-[.85fr_1.15fr]">
             <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
               <p className="text-xs font-extrabold uppercase tracking-wider text-primary">
-                {country.name} preparation result
+                {countryName(country.id, country.name, isArabic)} {ui("preparation result")}
               </p>
               <h2 id="result-heading" className="mt-2 text-2xl font-black">
-                You are {result.percentage}% prepared.
+                {ui("You are")} {result.percentage}{ui("% prepared.")}
               </h2>
               <div className="mt-6 grid place-items-center">
                 <div className="grid h-40 w-40 place-items-center rounded-full border-[14px] border-primary/15 border-t-primary text-4xl font-black text-primary">
@@ -722,8 +724,7 @@ export default function Roadmap() {
                 </div>
               </div>
               <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
-                {result.gatesMet}/{result.gatesTotal} official eligibility gates
-                currently meet the calculator benchmark.
+                {result.gatesMet}/{result.gatesTotal} {ui("official eligibility gates currently meet the calculator benchmark.")}
               </p>
               <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-[11px] leading-5 text-muted-foreground">
                 <ShieldAlert
@@ -731,18 +732,14 @@ export default function Roadmap() {
                   className="mt-0.5 shrink-0 text-amber-600"
                 />
                 <span>
-                  This is a product-defined preparation coverage score, not the
-                  official probability of getting a residency place. No
-                  universal country-wide formula converts exams, research or
-                  electives into match odds.
+                  {ui("This is a product-defined preparation coverage score, not the official probability of getting a residency place. No universal country-wide formula converts exams, research or electives into match odds.")}
                 </span>
               </div>
             </div>
             <div className="space-y-5">
               <div className="rounded-2xl border border-border bg-card p-5">
                 <h3 className="flex items-center gap-2 text-sm font-extrabold">
-                  <LockKeyhole size={16} className="text-destructive" /> Biggest
-                  eligibility gaps
+                  <LockKeyhole size={16} className="text-destructive" /> {ui("Biggest eligibility gaps")}
                 </h3>
                 <div className="mt-3 space-y-3">
                   {result.blockers.length ? (
@@ -752,17 +749,16 @@ export default function Roadmap() {
                         className="rounded-xl border border-destructive/15 bg-destructive/5 p-3"
                       >
                         <p className="text-xs font-extrabold">
-                          {question.label}
+                          <bdi lang="en" dir="ltr">{question.label}</bdi>
                         </p>
                         <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                          {question.advice}
+                          <bdi lang="en" dir="ltr">{question.advice}</bdi>
                         </p>
                       </div>
                     ))
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      No major gate is currently below the benchmark. Verify the
-                      named program before relying on the result.
+                      {ui("No major gate is currently below the benchmark. Verify the named program before relying on the result.")}
                     </p>
                   )}
                 </div>
@@ -771,17 +767,14 @@ export default function Roadmap() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="flex items-center gap-2 text-sm font-extrabold">
-                      <TrendingUp size={16} className="text-primary" /> Why is
-                      my percentage low?
+                      <TrendingUp size={16} className="text-primary" /> {ui("Why is my percentage low?")}
                     </h3>
                     <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                      These are the points currently missing from your result,
-                      ranked by impact. Fixing one item shows the estimated
-                      score you could reach.
+                      {ui("These are the points currently missing from your result, ranked by impact. Fixing one item shows the estimated score you could reach.")}
                     </p>
                   </div>
                   <span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-extrabold text-muted-foreground">
-                    {result.gaps.length} gaps
+                    {result.gaps.length} {ui("gaps")}
                   </span>
                 </div>
                 <div className="mt-4 space-y-3">
@@ -794,23 +787,22 @@ export default function Roadmap() {
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <p className="text-xs font-extrabold">
-                              {gap.question.label}
+                              <bdi lang="en" dir="ltr">{gap.question.label}</bdi>
                             </p>
                             <p className="mt-1 text-[11px] font-bold text-destructive">
-                              Missing {gap.lostPercentagePoints} percentage
-                              points
+                              {ui("Missing")} {gap.lostPercentagePoints} {ui("percentage points")}
                             </p>
                           </div>
                           <span className="rounded-full bg-destructive/5 px-2 py-1 text-[10px] font-extrabold text-destructive">
                             {gap.question.gate
-                              ? "Eligibility gate"
-                              : "Profile factor"}
+                              ? ui("Eligibility gate")
+                              : ui("Profile factor")}
                           </span>
                         </div>
                         <div className="mt-3 grid gap-2 text-[11px] sm:grid-cols-2">
                           <div className="rounded-lg bg-secondary/55 p-3">
                             <p className="font-extrabold text-muted-foreground">
-                              Your current input
+                              {ui("Your current input")}
                             </p>
                             <p className="mt-1 font-bold">
                               {gap.rawValue
@@ -819,33 +811,32 @@ export default function Roadmap() {
                                   : gap.question.choices?.find(
                                       choice => choice.value === gap.rawValue
                                     )?.label || gap.rawValue
-                                : "Not answered"}
+                                : ui("Not answered")}
                             </p>
                           </div>
                           <div className="rounded-lg border border-primary/15 bg-primary/5 p-3">
                             <p className="font-extrabold text-primary">
-                              To get full points
+                              {ui("To get full points")}
                             </p>
                             <p className="mt-1 font-bold">
                               {gap.question.type === "number"
-                                ? `Reach ${gap.target}`
-                                : `Choose “${gap.target}”`}
+                                ? `${uiText(isArabic, "Reach", "الوصول إلى")} ${gap.target}`
+                                : `${uiText(isArabic, "Choose", "اختر")} “${gap.target}”`}
                             </p>
                           </div>
                         </div>
                         <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-                          {gap.question.advice}
+                          <bdi lang="en" dir="ltr">{gap.question.advice}</bdi>
                         </p>
                         <p className="mt-2 text-[11px] font-extrabold text-primary">
-                          Estimated result after fixing:{" "}
+                          {ui("Estimated result after fixing:")}{" "}
                           {gap.projectedPercentage}%
                         </p>
                       </div>
                     ))
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      Nothing is currently reducing the calculator score. Keep
-                      verifying the named program requirements.
+                      {ui("Nothing is currently reducing the calculator score. Keep verifying the named program requirements.")}
                     </p>
                   )}
                 </div>
@@ -858,8 +849,8 @@ export default function Roadmap() {
                 >
                   <Save size={14} />{" "}
                   {savedResult?.percentage === result.percentage
-                    ? "Update saved result"
-                    : "Save result"}
+                    ? ui("Update saved result")
+                    : ui("Save result")}
                 </button>
                 <button
                   type="button"
@@ -869,14 +860,14 @@ export default function Roadmap() {
                   }}
                   className="btn-quiet inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold"
                 >
-                  <ArrowLeft size={14} /> Edit answers
+                  <ArrowLeft size={14} /> {ui("Edit answers")}
                 </button>
                 <button
                   type="button"
                   onClick={reset}
                   className="btn-quiet inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold"
                 >
-                  <RotateCcw size={14} /> Start again
+                  <RotateCcw size={14} /> {ui("Start again")}
                 </button>
                 <a
                   href={country.officialUrl}
@@ -884,11 +875,11 @@ export default function Roadmap() {
                   rel="noreferrer"
                   className="btn-quiet inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold"
                 >
-                  Official rules <ExternalLink size={13} />
+                  {ui("Official rules")} <ExternalLink size={13} />
                 </a>
                 {savedNotice && (
                   <span className="text-xs font-bold text-primary">
-                    Saved. It will appear on Home.
+                    {ui("Saved. It will appear on Home.")}
                   </span>
                 )}
               </div>
@@ -903,18 +894,15 @@ export default function Roadmap() {
         aria-labelledby="career-dashboard-heading"
       >
         <div className="mb-6">
-          <div className="eyebrow">Complete pathway workspace</div>
+          <div className="eyebrow">{ui("Complete pathway workspace")}</div>
           <h2
             id="career-dashboard-heading"
             className="mt-2 text-2xl font-black tracking-tight"
           >
-            Eligibility, readiness, and competitiveness in one roadmap
+            {ui("Eligibility, readiness, and competitiveness in one roadmap")}
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Keep your country questions, pathway requirements, profile strength,
-            official references, and preparation status together. These
-            assessments remain independent and are never combined into one
-            score.
+            {ui("Keep your country questions, pathway requirements, profile strength, official references, and preparation status together. These assessments remain independent and are never combined into one score.")}
           </p>
         </div>
         <CareerDashboard />
