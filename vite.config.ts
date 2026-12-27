@@ -222,8 +222,8 @@ const plugins = [
 ];
 
 export default defineConfig({
-  // GitHub Pages serves this project from /medvade/; local/Manus builds stay at /
-  base: process.env.GITHUB_ACTIONS ? "/medvade/" : "/",
+  // GitHub Pages serves this project from /medvade-live/; local/Manus builds stay at /
+  base: process.env.GITHUB_ACTIONS ? "/medvade-live/" : "/",
   plugins,
   resolve: {
     alias: {

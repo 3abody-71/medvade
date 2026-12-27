@@ -33,7 +33,7 @@ export const irelandPathway = {
   hospitals: [
     { name: "Beaumont Hospital", location: "Dublin", image: "/assets/ireland/hospitals/beaumont.jpg", source: "Wikimedia Commons / RavensFists (public domain)", sourceUrl: "https://commons.wikimedia.org/wiki/File:Beamont_Hospital_1.jpg" },
     { name: "Mater Misericordiae University Hospital", location: "Dublin", image: "/assets/ireland/hospitals/mater.jpg", source: "Wikimedia Commons / DubhEire (CC0)", sourceUrl: "https://commons.wikimedia.org/wiki/File:Mater_Misericordiae_University_Hospital,_Dublin.JPG" },
-    { name: "St James’s Hospital", location: "Dublin", image: "/assets/ireland/hospitals/st-james.jpg", source: "User-provided photo", sourceUrl: "https://3abody-71.github.io/medvade/" },
+    { name: "St James’s Hospital", location: "Dublin", image: "/assets/ireland/hospitals/st-james.jpg", source: "User-provided photo", sourceUrl: "https://3abody-71.github.io/medvade-live/" },
     { name: "St Vincent’s University Hospital", location: "Dublin", image: "/assets/ireland/hospitals/st-vincents.png", source: "Wikimedia Commons / Autarch (CC BY-SA 4.0)", sourceUrl: "https://commons.wikimedia.org/wiki/File:StVincentsUniversityHospitalMainEntranceRotatedCropped.png" },
     { name: "Tallaght University Hospital", location: "Dublin", image: "/assets/ireland/hospitals/tallaght.jpg", source: "Wikimedia Commons / Darren J. Prior (CC BY-SA 4.0)", sourceUrl: "https://commons.wikimedia.org/wiki/File:Tallaght_Hospital_(2019).jpg" },
     { name: "Cork University Hospital", location: "Cork", image: "/assets/ireland/hospitals/cork.jpg", source: "Wikimedia Commons / Ear-phone (CC BY 4.0)", sourceUrl: "https://commons.wikimedia.org/wiki/File:Cork_University_Hospital.jpg" },
