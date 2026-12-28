@@ -23,6 +23,8 @@ import { assetPath } from "../lib/assetPath";
 import { useAuth } from "../contexts/AuthContext";
 import { LANGUAGE_LABELS, useApp } from "../contexts/AppContext";
 import { FEATURE_VISIBILITY } from "../config/featureVisibility";
+import SocialIcon from "./SocialIcons";
+import { SITE_CONTACT, SOCIAL_LINKS } from "../config/site";
 
 const NAV_ITEMS = [
   { href: "/", label: "Countries", icon: Stethoscope, enabled: true },
@@ -280,79 +282,153 @@ export default function SiteLayout({
       <footer className="footer-navy border-t border-border">
         <div className="mx-auto flex max-w-[1450px] flex-col gap-6 px-4 py-8 sm:px-6 lg:px-10">
           <div className="footer-grid">
+            {/* Column 1 — Brand: logo + description */}
             <div className="footer-brand">
-              <div className="flex items-center gap-3">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-3"
+                data-testid="link-footer-logo"
+                aria-label={text("medvade — Home", "medvade — الرئيسية")}
+              >
                 <img
                   src={assetPath("/assets/media/medvade-logo-v2.png")}
                   alt="medvade"
                   className="notranslate h-9 w-auto max-w-[170px] object-contain"
                 />
-              </div>
+              </Link>
               <p className="mt-4 max-w-xs text-xs leading-5 text-muted-foreground">
                 {text(
-                  "Clearer country pathways for medical graduates, from first comparison to the next practical step.",
-                  "مسارات أوضح للأطباء والخريجين الطبيين، من المقارنة الأولى إلى الخطوة العملية التالية."
+                  "medvade is your mentor for medical residency abroad — clearer country pathways for medical graduates, from first comparison to the next practical step.",
+                  "medvade هو مرشدك للإقامة الطبية في الخارج — مسارات أوضح للأطباء والخريجين الطبيين، من المقارنة الأولى إلى الخطوة العملية التالية."
                 )}
               </p>
             </div>
 
-            <div className="footer-column">
+            {/* Column 2 — Browse */}
+            <nav className="footer-column" aria-label={text("Browse", "تصفح")}>
               <h2 className="footer-heading">
-                <Info size={15} /> {text("About", "عن الموقع")}
+                <Compass size={15} /> {text("Browse", "تصفح")}
               </h2>
-              <Link to="/" className="footer-link">
-                {isArabic ? (
-                  <>
-                    ما هو <span className="notranslate">medvade</span>؟
-                  </>
-                ) : (
-                  <>
-                    What is <span className="notranslate">medvade</span>?
-                  </>
-                )}
+              <Link
+                to="/"
+                className="footer-link"
+                data-testid="link-footer-home"
+              >
+                {text("Home", "الرئيسية")}
               </Link>
-              <Link to="/roadmap" className="footer-link">
+              <Link
+                to="/about"
+                className="footer-link"
+                data-testid="link-footer-about"
+              >
+                {text("About Us", "من نحن")}
+              </Link>
+              <Link
+                to="/services"
+                className="footer-link"
+                data-testid="link-footer-services"
+              >
+                {text("Services", "خدماتنا")}
+              </Link>
+              <Link
+                to="/roadmap"
+                className="footer-link"
+                data-testid="link-footer-roadmap"
+              >
                 {text("Career Roadmap", "خريطة المسار المهني")}
               </Link>
-            </div>
-
-            <div className="footer-column">
-              <h2 className="footer-heading">
-                {text("Contact", "تواصل معنا")}
-              </h2>
-              <a
-                href="mailto:abodysaif2005@gmail.com"
-                className="footer-link break-all"
+              <Link
+                to="/community"
+                className="footer-link"
+                data-testid="link-footer-community"
               >
-                {text("Email us", "راسلنا")}
-              </a>
-              <a href="tel:+201203298818" className="footer-link">
-                +201203298818
-              </a>
-              <Link to="/community" className="footer-link">
-                {text("Join the community", "انضم إلى المجتمع")}
+                {text("Community", "المجتمع")}
               </Link>
-            </div>
+              <Link
+                to={user ? "/profile" : "/auth"}
+                className="footer-link"
+                data-testid="link-footer-account"
+              >
+                {user
+                  ? text("My profile", "ملفي الشخصي")
+                  : text("Sign in", "تسجيل الدخول")}
+              </Link>
+            </nav>
 
-            <div className="footer-column">
+            {/* Column 3 — Legal */}
+            <nav className="footer-column" aria-label={text("Legal", "قانوني")}>
               <h2 className="footer-heading">
                 <ShieldCheck size={15} /> {text("Legal", "قانوني")}
               </h2>
-              <Link to="/privacy" className="footer-link">
-                {text("Privacy policy", "سياسة الخصوصية")}
+              <Link
+                to="/privacy"
+                className="footer-link"
+                data-testid="link-footer-privacy"
+              >
+                {text("Privacy Policy", "سياسة الخصوصية")}
               </Link>
-              <Link to="/privacy#disclaimer" className="footer-link">
-                {text("Educational disclaimer", "إخلاء المسؤولية التعليمية")}
+              <Link
+                to="/privacy#terms"
+                className="footer-link"
+                data-testid="link-footer-terms"
+              >
+                {text("Terms of Use", "شروط الاستخدام")}
               </Link>
-            </div>
+              <Link
+                to="/privacy#disclaimer"
+                className="footer-link"
+                data-testid="link-footer-disclaimer"
+              >
+                {text("Educational Disclaimer", "إخلاء المسؤولية التعليمية")}
+              </Link>
+            </nav>
 
+            {/* Column 4 — Contact Us + socials */}
             <div className="footer-column">
               <h2 className="footer-heading">
-                <Users size={15} /> {text("Connect", "تواصل")}
+                <Mail size={15} /> {text("Contact Us", "تواصل معنا")}
               </h2>
-              <Link to="/community" className="footer-link">
-                {text("Community", "المجتمع")}
-              </Link>
+              <a
+                href={`mailto:${SITE_CONTACT.email}`}
+                className="footer-link break-all"
+                data-testid="link-footer-email"
+              >
+                <Mail size={14} className="shrink-0" />
+                {SITE_CONTACT.email}
+              </a>
+              <a
+                href={SITE_CONTACT.phoneHref}
+                className="footer-link"
+                data-testid="link-footer-phone"
+              >
+                <Phone size={14} className="shrink-0" />
+                <span dir="ltr">{SITE_CONTACT.phoneDisplay}</span>
+              </a>
+              <div
+                className="footer-socials"
+                aria-label={text("Follow medvade", "تابع medvade")}
+              >
+                {SOCIAL_LINKS.map(social => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-social-link"
+                    aria-label={`medvade ${text("on", "على")} ${social.label}`}
+                    title={`medvade ${text("on", "على")} ${social.label}`}
+                    data-testid={`link-footer-social-${social.id}`}
+                  >
+                    <SocialIcon id={social.id} size={16} />
+                  </a>
+                ))}
+              </div>
+              <p className="text-[11px] leading-5 text-muted-foreground">
+                {text(
+                  "Follow medvade for pathway updates and community news.",
+                  "تابع medvade لمتابعة تحديثات المسارات وأخبار المجتمع."
+                )}
+              </p>
             </div>
           </div>
 
@@ -366,20 +442,20 @@ export default function SiteLayout({
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
-                  href="mailto:abodysaif2005@gmail.com"
+                  href={`mailto:${SITE_CONTACT.email}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
                   data-testid="link-footer-contact"
                 >
                   <Mail size={14} />
-                  abodysaif2005@gmail.com
+                  {SITE_CONTACT.email}
                 </a>
                 <a
-                  href="tel:+201203298818"
+                  href={SITE_CONTACT.phoneHref}
                   className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
-                  data-testid="link-footer-phone"
+                  data-testid="link-footer-phone-bar"
                 >
                   <Phone size={14} />
-                  +201203298818
+                  <span dir="ltr">{SITE_CONTACT.phoneDisplay}</span>
                 </a>
               </div>
             </div>
