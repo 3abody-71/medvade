@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Check,
+  Apple,
   GraduationCap,
   KeyRound,
   Loader2,
@@ -17,7 +18,10 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../contexts/AuthContext";
 import { useApp } from "../contexts/AppContext";
 
-const siteUrl = window.location.origin;
+const authRedirectUrl = new URL(
+  "auth",
+  new URL(import.meta.env.BASE_URL, window.location.origin),
+).toString();
 type Mode = "sign-in" | "sign-up" | "reset";
 
 const inputClass =
@@ -136,7 +140,7 @@ export default function Auth() {
       if (mode === "reset") {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(
           email,
-          { redirectTo: `${siteUrl}/medvade/auth?mode=reset` },
+          { redirectTo: `${authRedirectUrl}?mode=reset` },
         );
         if (resetError) throw resetError;
         setMessage("Check your email for a secure password reset link.");
@@ -203,7 +207,7 @@ export default function Auth() {
     }
   };
 
-  const startGoogle = async () => {
+  const startOAuth = async (provider: "google" | "apple") => {
     if (!supabase) return;
     setError("");
     setMessage("");
@@ -229,13 +233,21 @@ export default function Auth() {
       );
     }
     setBusy(true);
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${siteUrl}/medvade/auth` },
-    });
-    if (oauthError) {
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: authRedirectUrl },
+      });
+      if (oauthError) throw oauthError;
+    } catch (caught) {
       setBusy(false);
-      setError(oauthError.message);
+      const errorMessage =
+        caught instanceof Error ? caught.message : "Something went wrong. Please try again.";
+      setError(
+        provider === "apple" && /unsupported provider|provider.*(disabled|not enabled)/i.test(errorMessage)
+          ? "Apple sign-in is not enabled yet. Please use Google or email sign-in while Apple is being configured."
+          : errorMessage,
+      );
     }
   };
 
@@ -354,11 +366,15 @@ export default function Auth() {
                 <div className="relative flex items-center gap-3 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   <span className="h-px flex-1 bg-border" /> {ui("or")} <span className="h-px flex-1 bg-border" />
                 </div>
-                <button type="button" disabled={busy || !configured} onClick={startGoogle} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
+                <button type="button" disabled={busy || !configured} onClick={() => void startOAuth("google")} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
                   <span className="grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-extrabold text-[#4285F4] shadow-sm">G</span>
                   {ui("Continue with Google")}
                 </button>
-                <p className="text-center text-xs text-muted-foreground">{ui("You can complete or update your pathway profile after Google sign-in.")}</p>
+                <button type="button" disabled={busy || !configured} onClick={() => void startOAuth("apple")} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
+                  <Apple size={17} aria-hidden="true" />
+                  {ui("Continue with Apple")}
+                </button>
+                <p className="text-center text-xs text-muted-foreground">{ui("You can complete or update your pathway profile after sign-in.")}</p>
               </fieldset>
 
               <fieldset className="space-y-4 border-t border-border pt-7">
@@ -445,7 +461,14 @@ export default function Auth() {
         {mode === "sign-in" && (
           <>
             <div className="my-5 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-muted-foreground"><span className="h-px flex-1 bg-border" />{ui("or")}<span className="h-px flex-1 bg-border" /></div>
-            <button type="button" disabled={busy || !configured} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={startGoogle}>{ui("Continue with Google")}</button>
+            <button type="button" disabled={busy || !configured} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={() => void startOAuth("google")}>
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-extrabold text-[#4285F4] shadow-sm">G</span>
+              {ui("Continue with Google")}
+            </button>
+            <button type="button" disabled={busy || !configured} className="btn-quiet mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={() => void startOAuth("apple")}>
+              <Apple size={17} aria-hidden="true" />
+              {ui("Continue with Apple")}
+            </button>
           </>
         )}
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-sm font-bold">
@@ -457,7 +480,7 @@ export default function Auth() {
           <button type="button" disabled={busy || !configured || !email} className="btn-quiet mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" onClick={async () => {
             if (!supabase || !email) return;
             setError(""); setMessage(""); setBusy(true);
-            const { error: linkError } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: `${siteUrl}/medvade/auth` } });
+            const { error: linkError } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: authRedirectUrl } });
             setBusy(false);
             if (linkError) setError(linkError.message); else setMessage("Login link sent. Check your email and open the link on this device.");
           }}>{ui("Send me a login link")}</button>

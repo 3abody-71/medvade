@@ -48,4 +48,4 @@ The Community page now includes a simple feed, country/category search, profile 
 
 ## Supabase authentication
 
-The `/auth` page uses Supabase Auth for email/password sign-up, sign-in, and password recovery. Configure the repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the GitHub Pages workflow. In Supabase Authentication settings, set the site URL to `https://3abody-71.github.io/medvade-live/` and add `https://3abody-71.github.io/medvade-live/auth` to the redirect URLs.
+The `/auth` page uses Supabase Auth for email/password, Google, and Apple sign-in, as well as password recovery. Configure the repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the GitHub Pages workflow. In Supabase Authentication settings, set the site URL to `https://3abody-71.github.io/medvade-live/` and add `https://3abody-71.github.io/medvade-live/auth` to the redirect URLs. Enable Google in Supabase Auth. Apple sign-in also requires Apple Developer credentials (Services ID, Team ID, Key ID, and private key) entered in Supabase Auth before the Apple button can complete a login.
