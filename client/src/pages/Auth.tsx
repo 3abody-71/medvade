@@ -368,11 +368,11 @@ export default function Auth() {
                 </div>
                 <button type="button" disabled={busy || !configured} onClick={() => void startOAuth("google")} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
                   <span className="grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-extrabold text-[#4285F4] shadow-sm">G</span>
-                  {ui("Continue with Google")}
+                  {ui("Sign up with Google")}
                 </button>
                 <button type="button" disabled={busy || !configured} onClick={() => void startOAuth("apple")} className="btn-quiet inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60">
                   <Apple size={17} aria-hidden="true" />
-                  {ui("Continue with Apple")}
+                  {ui("Sign up with Apple")}
                 </button>
                 <p className="text-center text-xs text-muted-foreground">{ui("You can complete or update your pathway profile after sign-in.")}</p>
               </fieldset>
