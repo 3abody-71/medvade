@@ -39,7 +39,6 @@ jobs:
       - name: Build static website
         run: |
           pnpm exec vite build
-          repo_name="${GITHUB_REPOSITORY#*/}"
           cat > dist/public/404.html <<EOF
           <!doctype html>
           <html lang="en">
@@ -49,7 +48,7 @@ jobs:
               <title>Redirecting…</title>
               <script>
                 (function () {
-                  var base = "/${repo_name}/";
+                  var base = "/";
                   var route = window.location.pathname + window.location.search + window.location.hash;
                   window.location.replace(base + "?__spa_path=" + encodeURIComponent(route));
                 })();
